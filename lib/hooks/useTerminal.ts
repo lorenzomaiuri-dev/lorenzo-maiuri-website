@@ -331,8 +331,11 @@ export function useTerminal({ onHire, onTheme, onExit, onNavigate }: Options) {
     }
 
     if (name === "./cv" || name === "cv") {
-      // TODO: replace with real CV PDF URL once uploaded
-      push(out("→ opening CV...", "val"), out("// CV download not yet available", "dim"));
+      push(out("→ downloading CV...", "val"));
+      const a = document.createElement("a");
+      a.href = "/cv/cv.pdf";
+      a.download = "lorenzo-maiuri-cv.pdf";
+      a.click();
       return;
     }
 
