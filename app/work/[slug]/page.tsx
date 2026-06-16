@@ -10,8 +10,15 @@ import DecisionsList from "@/components/case-study/DecisionsList";
 import ProjectNav from "@/components/case-study/ProjectNav";
 import PullQuote from "@/components/case-study/PullQuote";
 import ResultsGrid from "@/components/case-study/ResultsGrid";
+import { JsonLd } from "@/components/seo/JsonLd";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
+
+const SITE_URL = "https://lorenzomaiuri.dev";
+
+function truncate(s: string, max: number): string {
+  return s.length <= max ? s : `${s.slice(0, max).trimEnd()}…`;
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,9 +30,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProjectBySlug(slug);
   if (!p) return {};
+  const ogImage = `/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(p.tags)}&kind=work`;
   return {
-    title: `${p.title} — Lorenzo Maiuri`,
-    description: p.description,
+    title: p.title,
+    description: truncate(p.description, 157),
+    alternates: { canonical: `${SITE_URL}/work/${slug}` },
+    openGraph: {
+      title: `${p.title} — Lorenzo Maiuri`,
+      description: truncate(p.description, 107),
+      url: `${SITE_URL}/work/${slug}`,
+      siteName: "Lorenzo Maiuri",
+      locale: "en_US",
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: p.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [ogImage],
+    },
   };
 }
 
@@ -43,8 +65,30 @@ export default async function CaseStudyPage({ params }: Props) {
   const prev = idx > 0 ? caseStudies[idx - 1] : null;
   const next = idx < caseStudies.length - 1 ? caseStudies[idx + 1] : null;
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Work", item: `${SITE_URL}/work` },
+      { "@type": "ListItem", position: 2, name: p.title, item: `${SITE_URL}/work/${slug}` },
+    ],
+  };
+
+  const techArticleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: p.title,
+    description: truncate(p.description, 157),
+    author: { "@type": "Person", name: "Lorenzo Maiuri" },
+    datePublished: `${p.year.slice(0, 4)}-01-01`,
+    image: `${SITE_URL}/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(p.tags)}&kind=work`,
+    keywords: p.tags,
+    url: `${SITE_URL}/work/${slug}`,
+  };
+
   return (
     <>
+      <JsonLd data={[breadcrumbSchema, techArticleSchema]} />
       <CaseBreadcrumb slug={slug} />
       <CaseHero project={p} />
 

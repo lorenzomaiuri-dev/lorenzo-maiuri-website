@@ -4,9 +4,30 @@ import TerminalApp from "@/components/terminal/TerminalApp";
 import StatusDot from "@/components/ui/StatusDot";
 
 export const metadata: Metadata = {
-  title: "Terminal — Lorenzo Maiuri",
+  title: "Terminal",
   description:
     "Browse the full portfolio from the command line. Same data, virtual filesystem, navigable with the commands you already know.",
+  alternates: { canonical: "https://lorenzomaiuri.dev/terminal" },
+  openGraph: {
+    title: "Terminal — lorenzomaiuri.dev",
+    description: "Navigate the portfolio from the command line.",
+    url: "https://lorenzomaiuri.dev/terminal",
+    siteName: "Lorenzo Maiuri",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/og?title=Terminal&subtitle=Same+site%2C+different+interface",
+        width: 1200,
+        height: 630,
+        alt: "Terminal — lorenzomaiuri.dev",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og?title=Terminal&subtitle=Same+site%2C+different+interface"],
+  },
 };
 
 export default function TerminalPage() {

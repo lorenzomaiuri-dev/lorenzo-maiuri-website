@@ -8,9 +8,30 @@ import WorkHeader from "@/components/work/WorkHeader";
 import { projects as allProjects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
-  title: "Work — Lorenzo Maiuri",
+  title: "Work",
   description:
     "Production AI systems, open-source models, and applied research. Four years of shipped work.",
+  alternates: { canonical: "https://lorenzomaiuri.dev/work" },
+  openGraph: {
+    title: "Work — Lorenzo Maiuri",
+    description: "Production AI systems, open-source models, and applied research.",
+    url: "https://lorenzomaiuri.dev/work",
+    siteName: "Lorenzo Maiuri",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/og?title=Work&subtitle=Selected+projects+%26+case+studies",
+        width: 1200,
+        height: 630,
+        alt: "Work — Lorenzo Maiuri",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og?title=Work&subtitle=Selected+projects+%26+case+studies"],
+  },
 };
 
 export default function WorkPage() {

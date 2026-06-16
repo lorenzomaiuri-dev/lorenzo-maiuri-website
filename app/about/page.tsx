@@ -6,17 +6,52 @@ import Manifesto from "@/components/about/Manifesto";
 import Principles from "@/components/about/Principles";
 import ScoresRow from "@/components/about/ScoresRow";
 import Timeline from "@/components/about/Timeline";
+import { JsonLd } from "@/components/seo/JsonLd";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 export const metadata: Metadata = {
-  title: "About — Lorenzo Maiuri",
+  title: "About",
   description:
     "AI engineer and software consultant based in Italy. Engineer first, consultant by necessity.",
+  alternates: { canonical: "https://lorenzomaiuri.dev/about" },
+  openGraph: {
+    title: "About — Lorenzo Maiuri",
+    description:
+      "Engineer first, consultant by necessity. Building production AI systems since 2022.",
+    url: "https://lorenzomaiuri.dev/about",
+    siteName: "Lorenzo Maiuri",
+    locale: "en_US",
+    type: "profile",
+    images: [
+      {
+        url: "/og?title=About&subtitle=Engineer+first%2C+consultant+by+necessity",
+        width: 1200,
+        height: 630,
+        alt: "About Lorenzo Maiuri",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og?title=About&subtitle=Engineer+first%2C+consultant+by+necessity"],
+  },
+};
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Lorenzo Maiuri",
+    url: "https://lorenzomaiuri.dev",
+    jobTitle: "AI Engineer & Software Consultant",
+  },
 };
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={profilePageSchema} />
       <div className="font-mono text-[11px] text-teal uppercase tracking-[0.1em] mb-4 flex items-center gap-2">
         <span className="w-[18px] h-px bg-teal shrink-0" />/ about
       </div>
