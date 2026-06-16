@@ -13,20 +13,20 @@ export const projects: Project[] = [
     year: "2025",
     duration: "ongoing",
     description:
-      "Real-time news summarization for one of Italy's major digital outlets. Multi-agent architecture with persistent memory, streaming responses, and semantic retrieval over a live corpus.",
+      "Real-time news summarization and conversational discovery for one of Italy's major digital outlets. Multi-agent architecture with persistent memory, streaming responses, and semantic retrieval over a live editorial corpus.",
     stack: [
-      "LlamaIndex",
-      "Python",
-      "AWS Lambda",
+      "Next.js",
       "FastAPI",
-      "Redis",
-      "PostgreSQL",
+      "LlamaIndex",
+      "Gemini",
+      "Firestore",
+      "GCP",
       "Docker",
       "GitHub Actions",
     ],
     metrics: [
-      { value: "2M+", label: "monthly active users" },
-      { value: "<180ms", label: "avg response latency" },
+      { value: "8M+", label: "monthly readers reached" },
+      { value: "<3s", label: "end-to-end response time" },
       { value: "99.9%", label: "uptime SLA" },
       { value: "live", label: "real-time news corpus" },
     ],
@@ -34,11 +34,11 @@ export const projects: Project[] = [
     hasCaseStudy: true,
     caseStudy: {
       challenge:
-        "News consumption is fragmented. Readers want context fast — what happened, why it matters, what to read next — but the editorial product is still organized as a stream of articles. The client needed a conversational layer on top of their content that could summarize, compare, and recommend across their entire live corpus, without producing hallucinations or stale answers.\n\nThe hard constraints were three: sub-200ms latency at scale (chat is unusable past that threshold), strict factual grounding in the client's editorial archive (no LLM guesses), and serverless cost predictability at unknown traffic shapes — peaks driven by breaking news, not by user growth curves.",
+        "News consumption is fragmented. Readers want context fast — what happened, why it matters, what to read next — but the editorial product is still organized as a stream of articles. The client needed a conversational layer on top of their content that could summarize, compare, and recommend across their entire live corpus, plus surface trending topics from outside their archive — without producing hallucinations or stale answers.\n\nThe hard constraints were three: low latency at scale (conversation is unusable past a few seconds), strict factual grounding in the client's editorial archive (no LLM guesses), and predictable infrastructure cost at unknown traffic shapes — peaks driven by breaking news, not by user growth curves.",
       pullQuote:
         '"A news chatbot that hallucinates is a liability. The architecture had to make hallucination structurally hard, not just statistically rare."',
       approach:
-        "The system runs as a multi-agent orchestration on AWS Lambda. A coordinator agent receives the user query, dispatches to specialized retrieval and generation agents, and streams the synthesized response back. Retrieval happens against a continuously indexed corpus of editorial content — updated in near-real-time as the newsroom publishes.\n\nEvery answer is grounded in retrieved snippets with explicit citations. The generation agent runs with a strict retrieval-or-refuse policy: if no relevant context is found, the bot says so rather than fabricating.",
+        "The system runs as a multi-agent orchestration on Google Cloud. A coordinator agent receives the user query, dispatches to specialized retrieval, generation, and trending-detection agents, and streams the synthesized response back. Retrieval happens against a continuously indexed corpus of editorial content — updated in near-real-time as the newsroom publishes. A separate path detects trending topics from public sources and cross-references them with the archive, so the bot can suggest relevant reads beyond the question asked.\n\nEvery answer is grounded in retrieved snippets with explicit citations. The generation agent runs with a strict retrieval-or-refuse policy: if no relevant context is found, the bot says so rather than fabricating.",
       architecture: {
         title: "High-level architecture",
         hint: "// simplified",
@@ -53,17 +53,17 @@ export const projects: Project[] = [
           { icon: "message", name: "STREAMED REPLY", description: "with citations" },
         ],
         subNodes: [
-          { label: "RETRIEVAL", description: "semantic search · vector store" },
-          { label: "GENERATION", description: "LLM grounded · refuse if empty" },
-          { label: "MEMORY", description: "session context · per-user" },
+          { label: "RETRIEVAL", description: "semantic search · Firestore vectors" },
+          { label: "GENERATION", description: "Gemini grounded · refuse if empty" },
+          { label: "TRENDING", description: "external signals · cross-referenced" },
         ],
       },
       decisions: [
         {
           num: "// 01",
-          title: "Serverless over container-based hosting",
+          title: "GCP-native over multi-cloud",
           description:
-            "Traffic shape was unpredictable — flat during the night, vertical spikes on breaking news. AWS Lambda + provisioned concurrency gave us cost-predictability and sub-cold-start latency without paying for idle capacity.",
+            "Cloud Run + Firestore + Gemini share the same provider, the same auth, the same observability surface. The simplicity savings — one IAM model, one billing surface, one tracing stack — outweighed any portability concern for a system this opinionated about its LLM.",
         },
         {
           num: "// 02",
@@ -81,20 +81,20 @@ export const projects: Project[] = [
           num: "// 04",
           title: "Hard refusal policy on empty retrieval",
           description:
-            'When no relevant article was found, the bot refuses to answer rather than fall back to general world knowledge. This single rule eliminated the entire class of "confidently wrong about Italian news" failure modes.',
+            'When no relevant article is found, the bot refuses to answer rather than fall back to general world knowledge. This single rule eliminated the entire class of "confidently wrong about Italian news" failure modes.',
         },
       ],
       results: [
         {
-          value: "2M+",
-          label: "monthly active users",
-          context: "flagship system within the client's product suite",
+          value: "8M+",
+          label: "monthly readers reached",
+          context: "deployed across the publisher's flagship product",
           headline: true,
         },
         {
-          value: "<180ms",
-          label: "first-token latency",
-          context: "measured p95, end-to-end including retrieval",
+          value: "<3s",
+          label: "end-to-end response time",
+          context: "including retrieval, generation, streaming",
           headline: true,
         },
         {
@@ -103,51 +103,60 @@ export const projects: Project[] = [
           context: "no rollback events since go-live",
         },
         {
-          value: "manual QA pass",
-          label: "hallucination QA",
-          context: "on editorial QA sample over 6 months",
+          value: "live corpus",
+          label: "real-time indexing",
+          context: "newsroom publishes → bot answers in minutes",
         },
       ],
       retrospective:
-        'The semantic chunking pass was implemented after the first quality complaints from the editorial team. In hindsight, investing in retrieval quality early would have saved roughly six weeks of prompt-engineering bandaids trying to compensate for noisy context. The mantra "retrieval beats prompting" feels obvious now, but only after the fact.\n\nThe second lesson is on cost observability: serverless cost is non-trivial to forecast when LLM provider tokens dominate the bill. I\'d build the cost dashboard before the launch, not after.',
+        'The semantic chunking pass was implemented after the first quality complaints from the editorial team. In hindsight, investing in retrieval quality early would have saved roughly six weeks of prompt-engineering bandaids trying to compensate for noisy context. The mantra "retrieval beats prompting" feels obvious now, but only after the fact.\n\nThe second lesson is on cost observability: LLM token spend is non-trivial to forecast when traffic is bursty and questions vary wildly in retrieval depth. I\'d build the cost-per-conversation dashboard before launch, not after.',
       stack: [
-        { label: "AI / Orchestration", items: ["LlamaIndex", "LangChain", "OpenAI / Gemini"] },
+        { label: "AI / Orchestration", items: ["LlamaIndex", "Gemini", "Vertex AI"] },
         { label: "Backend", items: ["Python", "FastAPI", "SSE streaming"] },
-        { label: "Infra", items: ["AWS Lambda", "Redis · PostgreSQL", "GitHub Actions"] },
+        { label: "Frontend", items: ["Next.js", "TypeScript", "Tailwind"] },
+        { label: "Infra", items: ["GCP Cloud Run", "Firestore", "GitHub Actions"] },
       ],
     },
   },
 
   {
-    slug: "cad-classifier",
-    title: "CAD parts vision classifier",
-    tags: "LLM · computer vision",
+    slug: "news-ingestion-rag",
+    title: "AI news ingestion & RAG platform",
+    tags: "AI · RAG · SaaS · cloud",
     categories: ["ai-agents"],
-    status: "live",
+    status: "delivered",
     type: "client",
-    client: "industrial B2B",
-    role: "solo consultant",
-    year: "2025",
-    description:
-      "LLM-powered computer vision classifier for automatic CAD parts recognition. Streamlines design workflows for an industrial client by automating part identification and metadata enrichment.",
-    result: "→ Streamlined design workflow · accuracy uplift",
-    stack: ["Vision LLMs", "Python", "FastAPI", "Docker"],
-  },
-
-  {
-    slug: "document-scanner",
-    title: "Receipt & document scanner",
-    tags: "LLM · document intelligence",
-    categories: ["ai-agents"],
-    status: "live",
-    type: "client",
-    client: "SaaS B2B",
+    client: "B2B SaaS · multi-tenant",
     role: "lead engineer",
     year: "2025",
     description:
-      "LLM-powered scanning system for receipts and invoices. Enables semantic search across large archives and automated structured data extraction for finance teams.",
-    result: "→ Semantic search · automated data extraction",
-    stack: ["LangChain", "OCR", "PostgreSQL", "FastAPI"],
+      "Multi-tenant SaaS that ingests news from arbitrary RSS and JSON feeds, enriches them with topic extraction and metadata, and stores both content and vector embeddings on S3. The conversational layer combines tool-use and RAG dynamically — the agent decides whether to query structured filters or semantic retrieval based on the question.",
+    result: "→ Tens of thousands of articles/day · seconds-scale response",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Vercel AI SDK",
+      "AWS Bedrock",
+      "S3 Vectors",
+      "Terraform",
+      "AWS",
+    ],
+  },
+
+  {
+    slug: "expirations-document-ai",
+    title: "Document AI for expiration tracking",
+    tags: "Vision LLM · mobile AI",
+    categories: ["ai-agents"],
+    status: "delivered",
+    type: "client",
+    client: "consumer mobile app",
+    role: "lead engineer",
+    year: "2025",
+    description:
+      "Backend AI service for a Flutter mobile app that extracts expiration dates from photos of receipts, medical prescriptions, and ID documents. Categorizes the document type, extracts the relevant date, and syncs it back to the user's calendar — all with data residency guarantees via Bedrock.",
+    result: "→ Photo-to-calendar in seconds · private inference",
+    stack: ["Python", "FastAPI", "LangChain", "AWS Bedrock", "Vision LLMs", "Flutter (client)"],
   },
 
   {
@@ -161,9 +170,9 @@ export const projects: Project[] = [
     role: "solo",
     year: "2025",
     description:
-      "Cloud-native AI assistant integrated into this website. Provides accurate, context-aware information about my work using multi-agent reasoning, persistent memory, and Gemini/LLM orchestration.",
+      "Cloud-native AI assistant integrated into this website. Provides accurate, context-aware information about my work using multi-agent reasoning, persistent memory, and Gemini orchestration.",
     result: "→ Powering the chat on lorenzomaiuri.dev",
-    stack: ["LangChain", "Gemini", "Next.js", "Vector store"],
+    stack: ["LlamaIndex", "Gemini", "FastAPI", "Firestore", "GCP"],
   },
 
   {
@@ -173,11 +182,11 @@ export const projects: Project[] = [
     categories: ["nlp-ml"],
     status: "live",
     type: "client",
-    client: "Pharmaidea SRL",
+    client: "B2B Enterprise",
     role: "lead engineer",
     year: "2024",
     description:
-      "Fine-tuned BERT for personal data detection, deployed into a B2B production platform.",
+      "Fine-tuned BERT for personal data detection, deployed into a B2B production platform for GDPR compliance workflows.",
     result: "→ 85% accuracy · 90% less review time",
     stack: ["PyTorch", "BERT", "HuggingFace", ".NET"],
   },
@@ -189,13 +198,13 @@ export const projects: Project[] = [
     categories: ["data-infra"],
     status: "delivered",
     type: "client",
-    client: "Pharmaidea SRL",
+    client: "B2B Enterprise",
     role: "lead engineer",
-    year: "2024",
+    year: "2023–2024",
     description:
-      "Oracle → PostgreSQL migration with full ETL rewrite on Airflow and CI/CD pipeline.",
+      "Oracle → PostgreSQL migration with full ETL rewrite on Airflow and CI/CD pipeline. Restructured the warehouse model and documented downstream consumers throughout the transition.",
     result: "→ 100% cost reduction · 20% faster queries",
-    stack: ["PostgreSQL", "Oracle", "Airflow", "Docker"],
+    stack: ["PostgreSQL", "Oracle", "Airflow", "Docker", "dbt"],
   },
 
   {
@@ -205,7 +214,7 @@ export const projects: Project[] = [
     categories: ["data-infra"],
     status: "delivered",
     type: "client",
-    client: "Pharmaidea SRL",
+    client: "B2B Enterprise",
     role: "lead engineer",
     year: "2023",
     description:
@@ -221,7 +230,7 @@ export const projects: Project[] = [
     categories: ["data-infra"],
     status: "delivered",
     type: "client",
-    client: "Pharmaidea SRL",
+    client: "B2B Enterprise",
     role: "software engineer",
     year: "2023",
     description:
@@ -262,10 +271,10 @@ export const projects: Project[] = [
 ];
 
 export const homeGridProjectSlugs = [
-  "data-warehouse-modernization",
+  "news-ingestion-rag",
+  "expirations-document-ai",
   "bert-gdpr",
-  "histopathologic-cancer-cnn",
-  "dante-gpt",
+  "data-warehouse-modernization",
 ];
 
 export const huggingFaceModels: HuggingFaceModel[] = [
@@ -276,7 +285,7 @@ export const huggingFaceModels: HuggingFaceModel[] = [
       "Deep learning classifier for metastatic tissue detection on lymph node histopathology scans. Kaggle competition baseline.",
     footer: "PyTorch · CNN",
     year: "2025",
-    url: "https://huggingface.co/maiurilorenzo/histoplastic-cancer-CNN",
+    url: "https://huggingface.co/maiurilorenzo/histoplastic-cancer-CNN-classifier",
   },
   {
     tag: "LLM · fine-tuning",
@@ -284,14 +293,14 @@ export const huggingFaceModels: HuggingFaceModel[] = [
     description:
       "GPT-2 fine-tuned on the Divina Commedia to generate text in Dante Alighieri's poetic style and themes.",
     footer: "GPT-2 · fine-tuning",
-    year: "2024+",
+    year: "2024",
     url: "https://huggingface.co/maiurilorenzo/dante-gpt",
   },
   {
     tag: "NLP · classification",
     name: "misogyny-detection-it",
     description:
-      "Fine-tuned BERT for misogyny detection in Italian text. Identifies misogynistic content with binary classification.",
+      "Fine-tuned BERT for misogyny detection in Italian text. Binary classification on a domain-specific corpus.",
     footer: "BERT · Italian NLP",
     year: "2024",
     url: "https://huggingface.co/maiurilorenzo/misogyny-detection-it",

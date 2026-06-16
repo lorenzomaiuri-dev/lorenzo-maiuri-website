@@ -4,7 +4,7 @@
   "highlighted": true,
   "description": "Developed a deep learning CNN model for binary classification of metastatic tissue in histopathologic scans, enhancing potential for automated pre-screening in pathology.",
   "image": "/images/projects/histopathologic-cancer-detection.jpeg",
-  "liveUrl": "https://huggingface.co/maiurilorenzo/histoplastic-cancer-CNN-classifier",
+  "liveUrl": "https://huggingface.co/maiurilorenzo/histoplastic-cancer-CNN-classifier-classifier",
   "githubUrl": "https://www.kaggle.com/code/lorenzomaiuri/cancer-image-detection-with-pytorch",
   "technologies": [
     "Deep Learning",

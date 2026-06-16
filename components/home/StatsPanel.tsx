@@ -43,7 +43,8 @@ export default function StatsPanel({ mobile }: Props) {
             <div className="font-mono text-[10.5px] text-muted">{"// Italy · EU/Remote"}</div>
           </div>
           <a
-            href="/api/cv"
+            href="/cv/cv.pdf"
+            download
             className="font-mono text-[11px] text-teal border border-hairline border-teal px-[11px] py-[5px] rounded-[3px] flex-shrink-0"
           >
             ↓ CV
@@ -80,7 +81,8 @@ export default function StatsPanel({ mobile }: Props) {
           <div className="font-mono text-[10px] text-muted">{"// Italy · EU / Remote"}</div>
         </div>
         <a
-          href="/api/cv"
+          href="/cv/cv.pdf"
+          download
           className="font-mono text-[10px] bg-surface text-teal border border-hairline border-teal px-2 py-[3px] rounded-[3px] whitespace-nowrap hover:bg-teal/10 transition-colors"
         >
           ↓ CV

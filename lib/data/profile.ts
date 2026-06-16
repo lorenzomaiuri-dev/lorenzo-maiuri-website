@@ -3,10 +3,10 @@ import type { ProfileData } from "@/lib/types";
 export const profile: ProfileData = {
   meta: {
     name: "Lorenzo Maiuri",
-    location: "Trenzano, IT",
+    location: "Brescia, IT",
     remote: "EU + global",
-    languages: "IT · EN (C1)",
-    availability: "Q3 2026",
+    languages: "IT · EN",
+    availability: "2027",
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/maiurilorenzo/" },
       { label: "GitHub", url: "https://github.com/lorenzomaiuri-dev" },
@@ -32,7 +32,7 @@ export const profile: ProfileData = {
     {
       dateRange: "2025 — present",
       role: "MSc Artificial Intelligence",
-      org: "Universita Cattolica del Sacro Cuore · Brescia",
+      org: "Università degli Studi di Verona · Verona",
       description:
         "Focus on production ML systems, agentic architectures, and applied research. Running in parallel with consulting work.",
       badge: { kind: "studying" },
@@ -109,7 +109,7 @@ export const profile: ProfileData = {
       items: [
         {
           title: "MSc Artificial Intelligence",
-          org: "Universita Cattolica · in progress",
+          org: "Università degli Studi di Verona · in progress",
           year: "2025+",
           tealYear: true,
           recent: true,
@@ -119,6 +119,17 @@ export const profile: ProfileData = {
           org: "Universita Cattolica del Sacro Cuore",
           year: "2023—26",
           recent: true,
+        },
+      ],
+    },
+    {
+      heading: "Teaching & mentoring",
+      items: [
+        {
+          title: "AWS Cloud Developer Associate — trainer",
+          org: "Corporate training",
+          recent: true,
+          year: "2025-2026",
         },
       ],
     },

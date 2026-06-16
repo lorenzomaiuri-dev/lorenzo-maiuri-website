@@ -2,30 +2,30 @@ import type { StackGroup } from "@/lib/types";
 
 export const stackGroups: StackGroup[] = [
   {
-    label: "AI / ML",
+    label: "AI, ML & LLMOps",
     primary: true,
     items: [
-      { name: "LangChain", core: true },
-      { name: "LlamaIndex", core: true },
       { name: "PyTorch", core: true },
-      { name: "HuggingFace", core: true },
-      { name: "fine-tuning" },
-      { name: "scikit-learn" },
-      { name: "Gemini" },
-      { name: "OpenAI" },
+      { name: "Hugging Face / Transformers", core: true },
+      { name: "LangChain / LlamaIndex", core: true },
+      { name: "LangSmith / Phoenix" },
+      { name: "vLLM / Ollama" },
+      { name: "Qdrant / pgvector" },
+      { name: "MLflow / Weights & Biases" },
+      { name: "scikit-learn / pandas / polars" },
     ],
   },
   {
     label: "Backend & Data",
     items: [
       { name: "Python", core: true },
-      { name: "FastAPI", core: true },
-      { name: "PostgreSQL", core: true },
-      { name: ".NET / C#" },
-      { name: "Redis" },
-      { name: "Airflow" },
-      { name: "GraphQL" },
-      { name: "REST" },
+      { name: "TypeScript / Node.js", core: true },
+      { name: "PostgreSQL & Redis", core: true },
+      { name: "FastAPI" },
+      { name: ".NET / C# / Go" },
+      { name: "gRPC / REST / GraphQL" },
+      { name: "Apache Kafka / RabbitMQ" },
+      { name: "Apache Airflow" },
     ],
   },
   {
@@ -33,14 +33,15 @@ export const stackGroups: StackGroup[] = [
     items: [
       { name: "AWS", core: true },
       { name: "Docker", core: true },
-      { name: "Kubernetes", core: true },
+      { name: "Terraform", core: true },
       { name: "GCP" },
-      { name: "Terraform" },
-      { name: "GitHub Actions" },
+      { name: "Azure" },
       { name: "Cloudflare" },
+      { name: "Kubernetes" },
+      { name: "GitHub Actions CI/CD" },
     ],
   },
 ];
 
 export const stackIntro =
-  "Core: Python · LangChain · LlamaIndex · AWS — everything else as needed.";
+  "Core: Python · TypeScript · LlamaIndex / LangChain · AWS · PostgreSQL & Redis — everything else as needed.";

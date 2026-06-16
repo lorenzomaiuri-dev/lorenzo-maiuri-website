@@ -41,7 +41,7 @@ export default function LorenzoBotPreview() {
           </div>
           <div className="border border-hairline border-outline-faint rounded-lg px-[0.9rem] py-[0.6rem] text-[12px] text-muted bg-canvas mr-10 leading-[1.5]">
             Yes — production systems with both LangChain and LlamaIndex. Most recently a distributed
-            orchestrator for a pharma client, handling document parsing and automated reporting at
+            orchestrator for a B2B client, handling document parsing and automated reporting at
             scale.
             <span className="inline-block w-1.5 h-3 bg-teal align-middle animate-blink ml-0.5" />
           </div>

@@ -49,10 +49,7 @@ function FeaturedProjectCard({ p }: { p: Project }) {
 
 function ProjectCard({ p }: { p: Project }) {
   return (
-    <Link
-      href={`/work/${p.slug}`}
-      className="border border-hairline border-outline-faint rounded-lg p-[1.1rem] sm:p-5 bg-canvas hover:border-outline-sub transition-colors"
-    >
+    <div className="border border-hairline border-outline-faint rounded-lg p-[1.1rem] sm:p-5 bg-canvas hover:border-outline-sub transition-colors">
       <div className="flex justify-between items-start mb-2.5">
         <span className="font-mono text-[10px] bg-surface text-muted px-2 py-[3px] rounded-[3px]">
           {p.tags}
@@ -66,7 +63,7 @@ function ProjectCard({ p }: { p: Project }) {
           <Pill key={s}>{s}</Pill>
         ))}
       </div>
-    </Link>
+    </div>
   );
 }
 

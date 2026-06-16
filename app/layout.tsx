@@ -65,7 +65,7 @@ const jsonLd = {
   ],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Trenzano",
+    addressLocality: "Brescia",
     addressRegion: "Lombardy",
     addressCountry: "IT",
   },
