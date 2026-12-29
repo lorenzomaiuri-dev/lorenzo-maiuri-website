@@ -12,8 +12,8 @@ type PageMeta = {
   /** Omit on the home page */
   title?: string;
   description: string;
-  /** Text of the social image */
-  image?: { title: string; subtitle: string };
+  /** Key of lib/social-images.ts */
+  image?: string;
   type?: "website" | "article";
 };
 
@@ -21,12 +21,12 @@ export function pageMetadata({
   path,
   title,
   description,
-  image = { title: SITE_NAME, subtitle: ROLE },
+  image = "home",
   type = "website",
 }: PageMeta): Metadata {
   const url = `${SITE_URL}${path}`;
   const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}, ${ROLE}`;
-  const og = `/og?${new URLSearchParams(image)}`;
+  const og = `/og/${image}`;
 
   return {
     title: { absolute: fullTitle },
@@ -39,7 +39,7 @@ export function pageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type,
-      images: [{ url: og, width: 1200, height: 630, alt: `${image.title}. ${image.subtitle}` }],
+      images: [{ url: og, width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [og] },
   };

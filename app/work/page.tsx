@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   path: "/work",
   title: "Work",
   description: "Projects by Lorenzo Maiuri: cloud platforms, backends, AI systems and open models.",
-  image: { title: "Work", subtitle: "Platforms, backends, AI systems and open models" },
+  image: "work",
 });
 
 const GROUPS: { category: ProjectCategory; title: string }[] = [

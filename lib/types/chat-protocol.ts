@@ -56,6 +56,10 @@ export type ActionEventData = {
   payload: Record<string, unknown>;
 };
 
+export type ErrorEventData = {
+  message: string;
+};
+
 export type DoneEventData = {
   chatId: string;
   total_tokens?: number;
@@ -72,6 +76,7 @@ export type SSEEvent =
   | { event: "token"; data: TokenEventData }
   | { event: "citation"; data: CitationEventData }
   | { event: "action"; data: ActionEventData }
+  | { event: "error"; data: ErrorEventData }
   | { event: "done"; data: DoneEventData };
 
 export type SSEEventType = SSEEvent["event"];

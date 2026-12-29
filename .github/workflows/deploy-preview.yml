@@ -23,7 +23,7 @@ jobs:
       - run: npm ci
 
       - name: Build (OpenNext + Cloudflare)
-        run: npx opennextjs-cloudflare build
+        run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare populateCache local
 
       - name: Deploy preview Worker
         id: deploy

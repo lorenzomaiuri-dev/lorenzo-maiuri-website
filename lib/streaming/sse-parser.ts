@@ -9,6 +9,7 @@ const KNOWN_EVENTS = new Set<SSEEventType>([
   "token",
   "citation",
   "action",
+  "error",
   "done",
 ]);
 

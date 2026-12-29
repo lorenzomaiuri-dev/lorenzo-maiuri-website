@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   title: "About",
   description:
     "Lorenzo Maiuri, AI & Platform Engineer. Background, education, certifications and how I work.",
-  image: { title: "About Lorenzo", subtitle: ROLE },
+  image: "about",
 });
 
 const profileSchema = {

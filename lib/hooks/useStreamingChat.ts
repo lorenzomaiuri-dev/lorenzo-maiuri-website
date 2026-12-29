@@ -295,6 +295,9 @@ export function useStreamingChat(options?: Options) {
             dispatch({ type: "ACTION", payload: event.data });
             onActionRef.current?.(event.data);
             break;
+          case "error":
+            dispatch({ type: "ERROR", message: event.data.message });
+            break;
           case "done":
             dispatch({ type: "DONE", chatId: event.data.chatId });
             break;

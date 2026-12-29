@@ -1,18 +1,18 @@
-// Social image. Test: /og?title=Lorenzo+Maiuri&subtitle=AI+%26+Platform+Engineer
-//
-// next/og uses satori + resvg-wasm. On Cloudflare Workers the WASM is bundled by
-// @opennextjs/cloudflare. If the route fails there, use static images in /public/og/.
+// Social images, drawn at build time: the Cloudflare Worker can't render them on request.
 
 import { ImageResponse } from "next/og";
-import type { NextRequest } from "next/server";
-import { ROLE, SITE_NAME } from "@/lib/site";
+import { socialImages } from "@/lib/social-images";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
-export function GET(req: NextRequest) {
-  const { searchParams } = req.nextUrl;
-  const title = (searchParams.get("title") ?? SITE_NAME).slice(0, 80);
-  const subtitle = (searchParams.get("subtitle") ?? ROLE).slice(0, 120);
+export function generateStaticParams() {
+  return Object.keys(socialImages).map((name) => ({ name }));
+}
+
+export async function GET(_req: Request, { params }: { params: Promise<{ name: string }> }) {
+  const { name } = await params;
+  const { title, subtitle } = socialImages[name];
 
   return new ImageResponse(
     <div

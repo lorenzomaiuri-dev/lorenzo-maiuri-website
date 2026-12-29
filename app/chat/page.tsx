@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   title: "LorenzoBot",
   description:
     "Ask LorenzoBot about Lorenzo Maiuri's projects, skills and availability. It links to its sources.",
-  image: { title: "LorenzoBot", subtitle: "Ask about my work" },
+  image: "chat",
 });
 
 export default function ChatPage() {

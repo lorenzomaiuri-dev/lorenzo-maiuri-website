@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/work/${slug}`,
     title: p.title,
     description: p.summary ?? p.description,
-    image: { title: p.title, subtitle: "Case study" },
+    image: slug,
     type: "article",
   });
 }
@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: Props) {
     description: p.description,
     author: { "@type": "Person", name: SITE_NAME },
     datePublished: `${p.year.slice(0, 4)}-01-01`,
-    image: `${SITE_URL}/og?${new URLSearchParams({ title: p.title, subtitle: "Case study" })}`,
+    image: `${SITE_URL}/og/${p.slug}`,
     keywords: p.tags,
     url,
   };

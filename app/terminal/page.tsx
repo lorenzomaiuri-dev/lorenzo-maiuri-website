@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   path: "/terminal",
   title: "Terminal",
   description: "Lorenzo Maiuri's website, from the command line.",
-  image: { title: "Terminal", subtitle: "The same site, from the command line" },
+  image: "terminal",
 });
 
 export default function TerminalPage() {
