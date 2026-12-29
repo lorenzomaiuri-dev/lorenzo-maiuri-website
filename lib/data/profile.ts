@@ -30,7 +30,7 @@ export const profile: ProfileData = {
       badge: { kind: "current" },
     },
     {
-      dateRange: "2025 — present",
+      dateRange: "2026 — present",
       role: "MSc Artificial Intelligence",
       org: "Università degli Studi di Verona · Verona",
       description:
@@ -110,7 +110,7 @@ export const profile: ProfileData = {
         {
           title: "MSc Artificial Intelligence",
           org: "Università degli Studi di Verona · in progress",
-          year: "2025+",
+          year: "2026+",
           tealYear: true,
           recent: true,
         },

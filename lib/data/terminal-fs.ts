@@ -92,7 +92,7 @@ export const terminalFS: Extract<TerminalNode, { type: "dir" }> = {
           type: "file",
           name: "education.md",
           content: [
-            "MSc Artificial Intelligence — Università Cattolica · in progress (2025+)",
+            "MSc Artificial Intelligence — Università degli Studi di Verona · in progress (2026+)",
             "BSc Mathematics & Computer Science — Università Cattolica (2023–26)",
             "Computer Science Technician — IIS Marzoli, graduated 100/100 (2016–21)",
           ].join("\n"),
