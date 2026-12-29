@@ -1,20 +1,16 @@
-"use client";
-
 import Link from "next/link";
 import StatsPanel from "@/components/home/StatsPanel";
 import StatusDot from "@/components/ui/StatusDot";
-import { useContactModal } from "@/lib/context/contact-modal-context";
+import { profile } from "@/lib/data/profile";
 
 export default function Hero() {
-  const { openModal } = useContactModal();
-
   return (
     <section className="grid grid-cols-1 sm:grid-cols-[3fr_minmax(260px,2fr)] gap-12 items-start mb-16">
       {/* Left — headline + byline + CTAs */}
       <div>
         <div className="font-mono text-[11px] text-muted flex items-center gap-2 mb-5">
           <StatusDot variant="teal" />
-          Available for projects · Q3 2026
+          Available for projects · {profile.meta.availability}
         </div>
 
         <h1
@@ -39,14 +35,13 @@ export default function Hero() {
           >
             View my work
           </Link>
-          <button
-            type="button"
-            onClick={openModal}
-            className="font-mono text-xs bg-transparent text-foreground px-5 py-2.5 rounded-sm border border-hairline border-outline hover:border-teal hover:text-teal transition-colors flex items-center gap-2 cursor-pointer"
+          <Link
+            href="/chat"
+            className="font-mono text-xs bg-transparent text-foreground px-5 py-2.5 rounded-sm border border-hairline border-outline hover:border-teal hover:text-teal transition-colors flex items-center gap-2"
           >
             <StatusDot variant="teal" />
             Ask LorenzoBot
-          </button>
+          </Link>
         </div>
       </div>
 
