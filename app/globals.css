@@ -104,8 +104,22 @@ html {
 
 /* ─── Utilities ──────────────────────────────────────────────────────── */
 @layer utilities {
-  .border-hairline {
+  .border.border-hairline {
     border-width: 0.5px;
+  }
+  .border-t.border-hairline,
+  .border-y.border-hairline {
+    border-top-width: 0.5px;
+  }
+  .border-b.border-hairline,
+  .border-y.border-hairline {
+    border-bottom-width: 0.5px;
+  }
+  .border-l.border-hairline {
+    border-left-width: 0.5px;
+  }
+  .border-r.border-hairline {
+    border-right-width: 0.5px;
   }
 
   .animate-dot-pulse {
