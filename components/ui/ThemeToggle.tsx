@@ -1,20 +1,13 @@
 "use client";
 
 import { IconMoon, IconSun } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
 
+/** The current theme lives on <html data-theme>, set before paint in app/layout.tsx. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    if (stored === "light") setTheme("light");
-  }, []);
-
   const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
     localStorage.setItem("theme", next);
   };
 
@@ -22,10 +15,11 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className="text-muted hover:text-foreground transition-colors p-1 cursor-pointer"
+      aria-label="Switch between light and dark theme"
+      className="p-1 -mr-1 cursor-pointer"
     >
-      {theme === "dark" ? <IconSun size={15} stroke={1.5} /> : <IconMoon size={15} stroke={1.5} />}
+      <IconMoon size={18} className="dark:hidden" aria-hidden="true" />
+      <IconSun size={18} className="hidden dark:block" aria-hidden="true" />
     </button>
   );
 }

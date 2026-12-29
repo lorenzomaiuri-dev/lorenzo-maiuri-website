@@ -1,47 +1,25 @@
-/* ─── Shared primitives ──────────────────────────────────────────────── */
-
-export type Metric = {
-  value: string; // "2M+", "<180ms", "99.9%", "live"
-  label: string; // "monthly active users"
-};
-
 /* ─── Projects ───────────────────────────────────────────────────────── */
 
-export type ProjectStatus = "live" | "delivered";
+export type ProjectStatus = "in-progress" | "live" | "delivered";
 export type ProjectType = "client" | "personal" | "open-source";
-// categories: filtering truth; tags: display string (may differ from categories)
-export type ProjectCategory = "ai-agents" | "nlp-ml" | "data-infra" | "open-source";
+/** Section of the work page */
+export type ProjectCategory = "platform" | "ai-agents" | "data-infra";
 
 export type Decision = {
-  num: string; // "// 01"
   title: string;
   description: string;
 };
 
 export type ResultCard = {
-  value: string; // "2M+", "<180ms"
+  value: string; // "Streamed"
   label: string;
-  context: string;
-  headline?: boolean; // green border highlight
-};
-
-export type ArchNode = {
-  icon: string; // Tabler icon name, e.g. "network"
-  name: string; // "COORDINATOR" — mono uppercase
-  description: string; // supports \n for line breaks
-  highlight?: boolean; // teal border
-};
-
-export type ArchSubNode = {
-  label: string; // "RETRIEVAL"
-  description: string; // "semantic search · vector store"
+  context?: string;
 };
 
 export type ArchDiagram = {
   title: string;
-  hint?: string;
-  flow: ArchNode[];
-  subNodes?: ArchSubNode[];
+  flow: { name: string; description: string }[];
+  subNodes?: { label: string; description: string }[];
 };
 
 export type CaseStudy = {
@@ -51,7 +29,7 @@ export type CaseStudy = {
   architecture?: ArchDiagram;
   decisions: Decision[];
   results: ResultCard[];
-  retrospective: string;
+  retrospective?: string;
   stack: {
     label: string;
     items: string[];
@@ -63,7 +41,6 @@ export type Project = {
   title: string;
   /** Display string, e.g. "AI · agents · cloud" */
   tags: string;
-  /** Filtering truth — may differ from tags */
   categories: ProjectCategory[];
   status: ProjectStatus;
   type: ProjectType;
@@ -72,10 +49,10 @@ export type Project = {
   year: string;
   duration?: string;
   description: string;
+  /** Shorter text for the home page */
+  summary?: string;
   result?: string;
   stack: string[];
-  metrics?: Metric[];
-  featured?: boolean;
   hasCaseStudy?: boolean;
   caseStudy?: CaseStudy;
 };
@@ -96,37 +73,17 @@ export type TimelineItem = {
   role: string;
   org: string;
   description: string;
-  badge?: {
-    kind: "current" | "studying";
-    label?: string;
-  };
 };
 
 export type Principle = {
-  num: string;
   title: string;
   description: string;
-  featured?: boolean; // larger card layout (principle 01)
-};
-
-export type ScoreCard = {
-  score: string; // "1000"
-  denominator: string; // "/1k"
-  title: string;
-  org: string;
 };
 
 export type CredentialItem = {
   title: string;
   org: string;
   year: string;
-  tealYear?: boolean;
-  recent?: boolean;
-};
-
-export type CredentialBlock = {
-  heading: string;
-  items: CredentialItem[];
 };
 
 export type SocialLink = {
@@ -136,6 +93,8 @@ export type SocialLink = {
 
 export type ProfileMeta = {
   name: string;
+  /** Path of the portrait in /public, once there is one */
+  photo?: string;
   location: string;
   remote: string;
   languages: string;
@@ -153,9 +112,9 @@ export type ProfileData = {
   meta: ProfileMeta;
   contact: ContactMeta;
   timeline: TimelineItem[];
+  education: TimelineItem[];
   principles: Principle[];
-  scores: ScoreCard[];
-  credentials: CredentialBlock[];
+  credentials: CredentialItem[];
 };
 
 /* ─── Stack ──────────────────────────────────────────────────────────── */

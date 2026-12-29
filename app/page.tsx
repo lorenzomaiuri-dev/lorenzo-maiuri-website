@@ -1,46 +1,63 @@
-import type { Metadata } from "next";
-import FooterCTA from "@/components/home/FooterCTA";
-import Hero from "@/components/home/Hero";
-import LorenzoBotPreview from "@/components/home/LorenzoBotPreview";
-import StackSection from "@/components/home/StackSection";
-import TerminalPreview from "@/components/home/TerminalPreview";
-import WorkSection from "@/components/home/WorkSection";
+import Link from "next/link";
+import Layers from "@/components/home/Layers";
+import Portrait from "@/components/home/Portrait";
+import SelectedWork from "@/components/home/SelectedWork";
+import Principles from "@/components/work/Principles";
+import { profile } from "@/lib/data/profile";
+import { DESCRIPTION, pageMetadata, ROLE, TAGLINE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  description:
-    "AI engineer and software consultant based in Italy. Production-grade AI systems for startups and B2B companies across Europe.",
-  alternates: { canonical: "https://lorenzomaiuri.dev" },
-  openGraph: {
-    title: "Lorenzo Maiuri — AI Engineer & Software Consultant",
-    description: "I build AI systems that ship.",
-    url: "https://lorenzomaiuri.dev",
-    siteName: "Lorenzo Maiuri",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/og?title=Lorenzo+Maiuri&subtitle=AI+Engineer+%26+Software+Consultant",
-        width: 1200,
-        height: 630,
-        alt: "Lorenzo Maiuri — AI Engineer & Software Consultant",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og?title=Lorenzo+Maiuri&subtitle=AI+Engineer+%26+Software+Consultant"],
-  },
-};
+export const metadata = pageMetadata({ path: "", description: DESCRIPTION });
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <WorkSection />
-      <LorenzoBotPreview />
-      <TerminalPreview />
-      <StackSection />
-      <FooterCTA />
+      <header className="wrap pt-16 pb-20 text-center sm:pt-24">
+        <h1 className="display">
+          {profile.meta.name}
+          <span className="block text-accent">{ROLE}</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-[56ch] text-[1.15rem] text-muted">
+          {TAGLINE} Backends, cloud infrastructure and AI systems, usually all three in the same
+          project.
+        </p>
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+          <Link href="/work" className="button">
+            See my work
+          </Link>
+          <a href="/cv/cv.pdf" className="link">
+            Download CV
+          </a>
+        </p>
+        <Portrait />
+      </header>
+
+      <Layers />
+      <SelectedWork />
+      <Principles />
+
+      <section className="wrap pt-16 sm:pt-20">
+        <div className="mx-auto max-w-[62ch]">
+          <h2 className="heading">Working together</h2>
+          <div className="mt-6 space-y-5 text-[1.1rem]">
+            <p>
+              Most of my projects last months: I join a team, or take a product from the first
+              version to production and stay to run it. I&apos;m taking on new work from{" "}
+              {profile.meta.availability}, remotely across the EU.
+            </p>
+            <p>
+              Smaller things work too. If your team writes a lot of code with AI and you&apos;re not
+              sure how it&apos;s holding up, I can review it and work through the fixes with them.
+            </p>
+            <p>
+              Not sure what to ask?{" "}
+              <Link href="/chat" className="link">
+                LorenzoBot
+              </Link>{" "}
+              knows my projects and links to its sources.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

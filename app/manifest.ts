@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
+import { DESCRIPTION } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Lorenzo Maiuri",
-    short_name: "LM.dev",
-    description:
-      "AI engineer and software consultant. I build production-grade AI systems for startups and B2B companies across Europe.",
+    short_name: "L. Maiuri",
+    description: DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0b0d",
-    theme_color: "#0a0b0d",
+    background_color: "#fffcf7",
+    theme_color: "#1f4a7a",
     icons: [
       {
         src: "/icon-192.png",

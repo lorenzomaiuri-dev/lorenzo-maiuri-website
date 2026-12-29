@@ -1,93 +1,52 @@
 "use client";
 
-import { IconMenu2, IconX } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useContactModal } from "@/lib/context/contact-modal-context";
 
 const NAV_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/chat", label: "Chat" },
+  { href: "/chat", label: "LorenzoBot" },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
   const { openModal } = useContactModal();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="flex items-center justify-between py-6 pb-8 mb-12 px-4 border-b border-hairline border-outline-faint">
-      {/* Logo */}
-      <Link href="/" className="font-mono text-sm font-bold tracking-tight">
-        LM<span className="text-muted font-normal">.dev</span>
-      </Link>
-
-      {/* Desktop links */}
-      <div className="hidden sm:flex items-center gap-8">
-        {NAV_LINKS.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={`text-[13px] transition-colors ${
-              pathname === link.href ? "text-foreground" : "text-muted hover:text-foreground"
-            }`}
-          >
-            {link.label}
-          </Link>
-        ))}
-        <ThemeToggle />
-        <button
-          type="button"
-          onClick={openModal}
-          className="font-mono text-xs bg-foreground text-canvas px-4 py-2 rounded-sm cursor-pointer hover:opacity-90 transition-opacity"
-        >
-          Get in touch
-        </button>
-      </div>
-
-      {/* Mobile: theme toggle + hamburger */}
-      <div className="flex sm:hidden items-center gap-3">
-        <ThemeToggle />
-        <button
-          type="button"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Toggle menu"
-          className="flex items-center justify-center w-8 h-8 border border-hairline border-outline-faint rounded-sm text-muted"
-        >
-          {menuOpen ? <IconX size={16} /> : <IconMenu2 size={16} />}
-        </button>
-      </div>
-
-      {/* Mobile drawer */}
-      {menuOpen && (
-        <div className="absolute top-[60px] left-0 right-0 z-50 bg-canvas border-b border-hairline border-outline-faint px-4 py-4 flex flex-col gap-4 sm:hidden">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={`text-sm transition-colors ${
-                pathname === link.href ? "text-foreground" : "text-muted"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+    <div className="sticky top-0 z-40 border-b border-line bg-canvas/95">
+      <nav aria-label="Main" className="wrap flex flex-wrap items-center gap-x-7 gap-y-2 py-3.5">
+        <Link href="/" className="order-1 mr-auto font-extrabold text-[1.1rem]">
+          Lorenzo Maiuri
+        </Link>
+        <div className="order-3 sm:order-2 flex w-full sm:w-auto items-center justify-between gap-3 sm:gap-7 text-[0.95rem] font-semibold">
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`underline-offset-[0.35em] decoration-1 hover:underline ${active ? "underline" : ""}`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <button
             type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              openModal();
-            }}
-            className="font-mono text-xs bg-foreground text-canvas px-4 py-3 rounded-sm text-center cursor-pointer"
+            onClick={openModal}
+            className="rounded-full bg-accent text-on-accent px-4 py-1.5 cursor-pointer hover:opacity-90"
           >
-            Get in touch
+            Contact
           </button>
         </div>
-      )}
-    </nav>
+        <div className="order-2 sm:order-3 flex">
+          <ThemeToggle />
+        </div>
+      </nav>
+    </div>
   );
 }

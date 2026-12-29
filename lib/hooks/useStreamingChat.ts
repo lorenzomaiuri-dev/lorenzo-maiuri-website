@@ -14,8 +14,7 @@ import type {
 
 const WELCOME: StreamingMessage = {
   role: "assistant",
-  content:
-    "Hi — I'm **LorenzoBot**, an AI assistant that knows Lorenzo's work in detail. Ask about projects, stack, availability, or how he approaches a problem. I'll cite my sources.",
+  content: "Hi, I'm LorenzoBot. Ask me about Lorenzo's projects, skills or availability.",
 };
 
 // ── Reducer ───────────────────────────────────────────────────────────────────
@@ -295,6 +294,9 @@ export function useStreamingChat(options?: Options) {
           case "action":
             dispatch({ type: "ACTION", payload: event.data });
             onActionRef.current?.(event.data);
+            break;
+          case "error":
+            dispatch({ type: "ERROR", message: event.data.message });
             break;
           case "done":
             dispatch({ type: "DONE", chatId: event.data.chatId });

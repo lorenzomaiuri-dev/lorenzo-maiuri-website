@@ -2,18 +2,104 @@ import type { HuggingFaceModel, Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    slug: "newspaper-platform",
+    title: "Digital newspaper platform",
+    tags: "Platform · backend · web",
+    categories: ["platform"],
+    status: "in-progress",
+    type: "client",
+    client: "newspaper publishers",
+    role: "platform and backend engineer",
+    year: "2025",
+    duration: "ongoing",
+    description:
+      "Readers browse the newspaper page by page, on the web or in the app, and tap an article to open it. I built the shared infrastructure, the backend that turns newspaper pages into tappable articles, and the first version of the web app. Each publisher runs it in their own cloud account.",
+    summary:
+      "Readers browse the newspaper as printed and tap an article to open it. I built the shared infrastructure, the processing backend and the first version of the web app.",
+    result: "One codebase, installed in each customer's AWS or GCP account",
+    stack: [
+      "Python",
+      "React",
+      "Kubernetes",
+      "Argo CD, Workflows and Events",
+      "Terraform",
+      "Helm",
+      "PostgreSQL",
+      "Elasticsearch",
+      "Traefik",
+      "Ory Hydra",
+      "OpenTelemetry",
+      "Mimir",
+    ],
+    hasCaseStudy: true,
+    caseStudy: {
+      challenge:
+        "Newspapers still design every edition as a set of printed pages, and many readers want to browse it that way. On a screen a page is just a picture, though: the text is small, and nothing tells the software where one article ends and the next begins.\n\nThe platform also had to be a product, not a single project. It started with one publisher, but it was meant to be sold to others, each with its own cloud account, on AWS or GCP. Some of them reach more than 8 million readers a month.",
+      approach:
+        "When a publisher delivers an edition, the Python backend processes the pages and works out the area of each article. The web and mobile apps use those areas to make the page interactive: readers browse it as printed, tap an article and read it on its own.\n\nAll of it runs on Kubernetes, inside the publisher's own cloud account. PostgreSQL holds the data, Elasticsearch handles search, Ory Hydra takes care of login and Traefik routes the traffic.\n\nI built the shared infrastructure, the processing backend and the first version of the web app. A dedicated web developer then took over the interface.",
+      decisions: [
+        {
+          title: "Kubernetes instead of each cloud's own services",
+          description:
+            "Customers choose between AWS and GCP. Building on Kubernetes keeps the application the same on both, and leaves only the layer underneath to differ.",
+        },
+        {
+          title: "One generic product, no copies per customer",
+          description:
+            "Terraform and Helm describe the infrastructure and the application once. A new customer is a new installation, not a new codebase.",
+        },
+        {
+          title: "Releases and jobs through Argo",
+          description:
+            "Argo CD keeps each installation aligned with what is in Git. Argo Workflows and Events run the jobs and start them when something happens.",
+        },
+        {
+          title: "Monitoring in every installation",
+          description:
+            "Each one comes with OpenTelemetry, and with Mimir in place of Prometheus for metrics.",
+        },
+      ],
+      results: [
+        {
+          value: "More than one publisher",
+          label: "the product built for the first is already being sold to others",
+        },
+        {
+          value: "Two clouds",
+          label: "it runs in customers' AWS and GCP accounts",
+        },
+        {
+          value: "Still growing",
+          label: "development continues, and I still work on it",
+        },
+      ],
+      stack: [
+        { label: "Backend", items: ["Python", "PostgreSQL", "Elasticsearch", "Ory Hydra"] },
+        { label: "Frontend", items: ["React"] },
+        {
+          label: "Platform",
+          items: ["Kubernetes", "Argo CD, Workflows and Events", "Terraform", "Helm", "Traefik"],
+        },
+        { label: "Monitoring", items: ["OpenTelemetry", "Mimir"] },
+      ],
+    },
+  },
+
+  {
     slug: "news-chatbot",
-    title: "Cloud-native news chatbot",
+    title: "News chatbot",
     tags: "AI · agents · cloud",
     categories: ["ai-agents"],
     status: "live",
     type: "client",
-    client: "major IT news outlet",
+    client: "a major Italian publisher",
     role: "lead engineer",
     year: "2025",
     duration: "ongoing",
     description:
-      "Real-time news summarization and conversational discovery for one of Italy's major digital outlets. Multi-agent architecture with persistent memory, streaming responses, and semantic retrieval over a live editorial corpus.",
+      "Readers ask about the news and get answers based on the publisher's own articles, with links to the sources. When no article supports an answer, the bot says so.",
+    summary:
+      "Readers ask about the news and get answers based on the publisher's own articles, with links to the sources.",
     stack: [
       "Next.js",
       "FastAPI",
@@ -24,92 +110,71 @@ export const projects: Project[] = [
       "Docker",
       "GitHub Actions",
     ],
-    metrics: [
-      { value: "8M+", label: "monthly readers reached" },
-      { value: "<3s", label: "end-to-end response time" },
-      { value: "99.9%", label: "uptime SLA" },
-      { value: "live", label: "real-time news corpus" },
-    ],
-    featured: true,
     hasCaseStudy: true,
     caseStudy: {
       challenge:
-        "News consumption is fragmented. Readers want context fast — what happened, why it matters, what to read next — but the editorial product is still organized as a stream of articles. The client needed a conversational layer on top of their content that could summarize, compare, and recommend across their entire live corpus, plus surface trending topics from outside their archive — without producing hallucinations or stale answers.\n\nThe hard constraints were three: low latency at scale (conversation is unusable past a few seconds), strict factual grounding in the client's editorial archive (no LLM guesses), and predictable infrastructure cost at unknown traffic shapes — peaks driven by breaking news, not by user growth curves.",
+        "Readers want context quickly: what happened, why it matters, what to read next. A news site gives them a stream of articles. The client wanted a way to ask questions across the whole archive, get summaries and comparisons, and discover related stories, including topics trending elsewhere.\n\nThree things made it hard. Answers had to arrive fast enough for a conversation. They could only rely on the publisher's articles. And costs had to stay predictable even though traffic follows breaking news.",
       pullQuote:
-        '"A news chatbot that hallucinates is a liability. The architecture had to make hallucination structurally hard, not just statistically rare."',
+        "A news chatbot that makes things up is a liability. When it finds no article, it has to say so.",
       approach:
-        "The system runs as a multi-agent orchestration on Google Cloud. A coordinator agent receives the user query, dispatches to specialized retrieval, generation, and trending-detection agents, and streams the synthesized response back. Retrieval happens against a continuously indexed corpus of editorial content — updated in near-real-time as the newsroom publishes. A separate path detects trending topics from public sources and cross-references them with the archive, so the bot can suggest relevant reads beyond the question asked.\n\nEvery answer is grounded in retrieved snippets with explicit citations. The generation agent runs with a strict retrieval-or-refuse policy: if no relevant context is found, the bot says so rather than fabricating.",
+        "A coordinator agent reads the question and hands it to the agents it needs: one searches the archive, one writes the answer, one looks at trending topics. The answer is streamed back as it's written. The archive is re-indexed continuously while the newsroom publishes, and trending topics from public sources are matched against it to suggest further reading.\n\nEvery answer links to the articles it used. If the search finds nothing relevant, the bot says it doesn't know.",
       architecture: {
-        title: "High-level architecture",
-        hint: "// simplified",
+        title: "How a question becomes an answer",
         flow: [
-          { icon: "user", name: "USER QUERY", description: "web / mobile" },
+          { name: "Question", description: "web or mobile" },
           {
-            icon: "network",
-            name: "COORDINATOR",
-            description: "multi-agent\nrouting",
-            highlight: true,
+            name: "Coordinator",
+            description: "picks the agents to use",
           },
-          { icon: "message", name: "STREAMED REPLY", description: "with citations" },
+          { name: "Answer", description: "streamed, with links to the articles" },
         ],
         subNodes: [
-          { label: "RETRIEVAL", description: "semantic search · Firestore vectors" },
-          { label: "GENERATION", description: "Gemini grounded · refuse if empty" },
-          { label: "TRENDING", description: "external signals · cross-referenced" },
+          { label: "Retrieval", description: "semantic search on Firestore" },
+          { label: "Generation", description: "Gemini, or a refusal if nothing is found" },
+          { label: "Trending", description: "outside topics matched to the archive" },
         ],
       },
       decisions: [
         {
-          num: "// 01",
-          title: "GCP-native over multi-cloud",
+          title: "Everything on Google Cloud",
           description:
-            "Cloud Run + Firestore + Gemini share the same provider, the same auth, the same observability surface. The simplicity savings — one IAM model, one billing surface, one tracing stack — outweighed any portability concern for a system this opinionated about its LLM.",
+            "Cloud Run, Firestore and Gemini share the same permissions, billing and monitoring. That was worth more to us than being able to move to another provider.",
         },
         {
-          num: "// 02",
-          title: "Semantic chunking, not paragraph chunking",
+          title: "Articles split by section",
           description:
-            "Articles were split by editorial unit (lede, body sections, pull quotes), not by fixed token windows. Retrieval quality improved measurably because the LLM received self-contained context units instead of fragments.",
+            "Each article is divided into its natural parts, such as the opening, the body sections and the quotes, instead of blocks of fixed length. The model gets passages that make sense on their own, and answers improved.",
         },
         {
-          num: "// 03",
-          title: "Streaming responses by default",
+          title: "Answers streamed from the first word",
           description:
-            "Perceived latency drops dramatically when the first token lands fast. The orchestrator streams the LLM output through FastAPI's SSE channel — users see the answer forming, not a spinner.",
+            "People see the answer forming instead of waiting for all of it, so the wait feels much shorter.",
         },
         {
-          num: "// 04",
-          title: "Hard refusal policy on empty retrieval",
+          title: "No article, no answer",
           description:
-            'When no relevant article is found, the bot refuses to answer rather than fall back to general world knowledge. This single rule eliminated the entire class of "confidently wrong about Italian news" failure modes.',
+            "When nothing relevant is found, the bot doesn't fall back on what the model remembers. Wrong but confident answers about the news were the main risk, and this rule addresses them directly.",
         },
       ],
       results: [
         {
-          value: "8M+",
-          label: "monthly readers reached",
-          context: "deployed across the publisher's flagship product",
-          headline: true,
+          value: "Streamed",
+          label: "answers shown as they are written",
+          context: "Tokens go out over SSE from the first one",
         },
         {
-          value: "<3s",
-          label: "end-to-end response time",
-          context: "including retrieval, generation, streaming",
-          headline: true,
+          value: "Serverless",
+          label: "no servers to manage",
+          context: "It runs on Cloud Run and Firestore",
         },
         {
-          value: "99.9%",
-          label: "uptime SLA maintained",
-          context: "no rollback events since go-live",
-        },
-        {
-          value: "live corpus",
-          label: "real-time indexing",
-          context: "newsroom publishes → bot answers in minutes",
+          value: "Live archive",
+          label: "indexed as the newsroom publishes",
+          context: "New articles can be used within minutes",
         },
       ],
       retrospective:
-        'The semantic chunking pass was implemented after the first quality complaints from the editorial team. In hindsight, investing in retrieval quality early would have saved roughly six weeks of prompt-engineering bandaids trying to compensate for noisy context. The mantra "retrieval beats prompting" feels obvious now, but only after the fact.\n\nThe second lesson is on cost observability: LLM token spend is non-trivial to forecast when traffic is bursty and questions vary wildly in retrieval depth. I\'d build the cost-per-conversation dashboard before launch, not after.',
+        "We only split articles by section after the editorial team complained about the quality of the first answers. I'd start there next time. Before that change we spent a lot of effort adjusting prompts to make up for poor search results.\n\nI'd also build the cost dashboard before launch. Spending on the model is hard to predict when traffic comes in bursts and some questions need far more searching than others.",
       stack: [
         { label: "AI / Orchestration", items: ["LlamaIndex", "Gemini", "Vertex AI"] },
         { label: "Backend", items: ["Python", "FastAPI", "SSE streaming"] },
@@ -121,17 +186,19 @@ export const projects: Project[] = [
 
   {
     slug: "news-ingestion-rag",
-    title: "AI news ingestion & RAG platform",
+    title: "Multi-tenant RAG platform",
     tags: "AI · RAG · SaaS · cloud",
     categories: ["ai-agents"],
     status: "delivered",
     type: "client",
-    client: "B2B SaaS · multi-tenant",
+    client: "a B2B software company",
     role: "lead engineer",
     year: "2025",
     description:
-      "Multi-tenant SaaS that ingests news from arbitrary RSS and JSON feeds, enriches them with topic extraction and metadata, and stores both content and vector embeddings on S3. The conversational layer combines tool-use and RAG dynamically — the agent decides whether to query structured filters or semantic retrieval based on the question.",
-    result: "→ Tens of thousands of articles/day · seconds-scale response",
+      "A SaaS that collects news from RSS and JSON feeds, extracts topics and metadata, and stores text and embeddings on S3. An agent decides for each question whether to use structured filters, semantic search or both.",
+    summary:
+      "Collects and indexes news from many sources. An agent picks between filters and semantic search for each question.",
+    result: "All the infrastructure is in Terraform, so new tenants need no manual setup",
     stack: [
       "Next.js",
       "TypeScript",
@@ -145,17 +212,19 @@ export const projects: Project[] = [
 
   {
     slug: "expirations-document-ai",
-    title: "Document AI for expiration tracking",
+    title: "Expiry dates from photos",
     tags: "Vision LLM · mobile AI",
     categories: ["ai-agents"],
     status: "delivered",
     type: "client",
-    client: "consumer mobile app",
+    client: "a consumer app",
     role: "lead engineer",
     year: "2025",
     description:
-      "Backend AI service for a Flutter mobile app that extracts expiration dates from photos of receipts, medical prescriptions, and ID documents. Categorizes the document type, extracts the relevant date, and syncs it back to the user's calendar — all with data residency guarantees via Bedrock.",
-    result: "→ Photo-to-calendar in seconds · private inference",
+      "The AI service behind a mobile app. It takes a photo of a receipt, a prescription or an ID, works out what it is, finds the expiry date and sends it to the user's calendar.",
+    summary:
+      "Takes a photo of a receipt, a prescription or an ID, finds the expiry date and adds it to the calendar.",
+    result: "Images are processed inside the client's AWS account",
     stack: ["Python", "FastAPI", "LangChain", "AWS Bedrock", "Vision LLMs", "Flutter (client)"],
   },
 
@@ -170,119 +239,79 @@ export const projects: Project[] = [
     role: "solo",
     year: "2025",
     description:
-      "Cloud-native AI assistant integrated into this website. Provides accurate, context-aware information about my work using multi-agent reasoning, persistent memory, and Gemini orchestration.",
-    result: "→ Powering the chat on lorenzomaiuri.dev",
+      "The assistant on this website. It answers questions about my work by searching my projects, and links to what it used. The code is open source.",
     stack: ["LlamaIndex", "Gemini", "FastAPI", "Firestore", "GCP"],
   },
 
   {
     slug: "bert-gdpr",
-    title: "BERT GDPR classifier",
+    title: "Personal data detection",
     tags: "NLP · fine-tuning",
-    categories: ["nlp-ml"],
+    categories: ["ai-agents"],
     status: "live",
     type: "client",
-    client: "B2B Enterprise",
+    client: "a B2B company",
     role: "lead engineer",
     year: "2024",
     description:
-      "Fine-tuned BERT for personal data detection, deployed into a B2B production platform for GDPR compliance workflows.",
-    result: "→ 85% accuracy · 90% less review time",
+      "A fine-tuned BERT model that finds personal data in order notes, built into a B2B platform for GDPR compliance. Operators review only the notes it flags.",
     stack: ["PyTorch", "BERT", "HuggingFace", ".NET"],
   },
 
   {
     slug: "data-warehouse-modernization",
-    title: "Data warehouse modernization",
+    title: "Data warehouse migration",
     tags: "Data · infra",
     categories: ["data-infra"],
     status: "delivered",
     type: "client",
-    client: "B2B Enterprise",
+    client: "a B2B company",
     role: "lead engineer",
     year: "2023–2024",
     description:
-      "Oracle → PostgreSQL migration with full ETL rewrite on Airflow and CI/CD pipeline. Restructured the warehouse model and documented downstream consumers throughout the transition.",
-    result: "→ 100% cost reduction · 20% faster queries",
+      "Moved the warehouse from Oracle to PostgreSQL, rewrote the ETL on Airflow, restructured the data model and added CI/CD.",
+    result: "No more Oracle licences",
     stack: ["PostgreSQL", "Oracle", "Airflow", "Docker", "dbt"],
   },
 
   {
     slug: "logistics-anomaly",
-    title: "Logistics anomaly dashboard",
+    title: "Shipping cost anomalies",
     tags: "ML · ops dashboard",
     categories: ["data-infra"],
     status: "delivered",
     type: "client",
-    client: "B2B Enterprise",
+    client: "a B2B company",
     role: "lead engineer",
     year: "2023",
     description:
-      "Real-time cost control dashboard for logistics operations with ML-based anomaly detection on shipment data. Surfaces outliers and pricing irregularities automatically.",
-    result: "→ 70% reduction in manual checking time",
+      "A dashboard that uses machine learning to spot unusual shipping costs, so the finance team checks only those.",
     stack: ["Python", "scikit-learn", "PowerBI", "PostgreSQL"],
   },
 
   {
     slug: "order-prioritization",
-    title: "Order prioritization engine",
+    title: "Order prioritisation",
     tags: "ML · prioritization",
     categories: ["data-infra"],
     status: "delivered",
     type: "client",
-    client: "B2B Enterprise",
+    client: "a B2B company",
     role: "software engineer",
     year: "2023",
     description:
-      "ML-based prioritization system integrated into a B2B platform. Ranks incoming orders by urgency and downstream impact, accelerating processing for time-critical requests.",
-    result: "→ 20% faster processing for critical orders",
+      "A model inside a B2B platform that ranks incoming orders, so urgent ones are handled first.",
     stack: ["scikit-learn", "Python", ".NET"],
   },
-
-  {
-    slug: "histopathologic-cancer-cnn",
-    title: "Histopathologic cancer CNN",
-    tags: "CV · open source",
-    categories: ["nlp-ml", "open-source"],
-    status: "delivered",
-    type: "open-source",
-    role: "author",
-    year: "2025",
-    description:
-      "Deep learning classifier for metastatic tissue in lymph node scans. Public on HuggingFace.",
-    result: "→ Published · HuggingFace Hub",
-    stack: ["PyTorch", "CNN", "Kaggle"],
-  },
-
-  {
-    slug: "dante-gpt",
-    title: "DanteGPT",
-    tags: "LLM · generative",
-    categories: ["nlp-ml", "open-source"],
-    status: "delivered",
-    type: "open-source",
-    role: "author",
-    year: "2024",
-    description:
-      "GPT-2 fine-tuned on Divina Commedia to generate text in Dante's poetic style and themes.",
-    result: "→ Open model · HuggingFace",
-    stack: ["GPT-2", "fine-tuning", "HuggingFace"],
-  },
 ];
 
-export const homeGridProjectSlugs = [
-  "news-ingestion-rag",
-  "expirations-document-ai",
-  "bert-gdpr",
-  "data-warehouse-modernization",
-];
+export const homeProjectSlugs = ["news-chatbot", "news-ingestion-rag", "expirations-document-ai"];
 
 export const huggingFaceModels: HuggingFaceModel[] = [
   {
     tag: "Computer vision · CNN",
     name: "histoplastic-cancer-CNN",
-    description:
-      "Deep learning classifier for metastatic tissue detection on lymph node histopathology scans. Kaggle competition baseline.",
+    description: "Finds metastatic tissue in lymph node scans. A Kaggle competition baseline.",
     footer: "PyTorch · CNN",
     year: "2025",
     url: "https://huggingface.co/maiurilorenzo/histoplastic-cancer-CNN-classifier",
@@ -291,7 +320,7 @@ export const huggingFaceModels: HuggingFaceModel[] = [
     tag: "LLM · fine-tuning",
     name: "dante-gpt",
     description:
-      "GPT-2 fine-tuned on the Divina Commedia to generate text in Dante Alighieri's poetic style and themes.",
+      "GPT-2 fine-tuned on the Divine Comedy. It writes in Dante's style, not always in his metre.",
     footer: "GPT-2 · fine-tuning",
     year: "2024",
     url: "https://huggingface.co/maiurilorenzo/dante-gpt",
@@ -299,8 +328,7 @@ export const huggingFaceModels: HuggingFaceModel[] = [
   {
     tag: "NLP · classification",
     name: "misogyny-detection-it",
-    description:
-      "Fine-tuned BERT for misogyny detection in Italian text. Binary classification on a domain-specific corpus.",
+    description: "A BERT model that detects misogyny in Italian text.",
     footer: "BERT · Italian NLP",
     year: "2024",
     url: "https://huggingface.co/maiurilorenzo/misogyny-detection-it",
@@ -309,7 +337,7 @@ export const huggingFaceModels: HuggingFaceModel[] = [
     tag: "Multimodal · agent",
     name: "smolagent-gaia",
     description:
-      "Custom multimodal agent on the GAIA benchmark, built during the HuggingFace Agents Course — Certificate of Excellence.",
+      "A multimodal agent for the GAIA benchmark, built during the Hugging Face Agents Course.",
     footer: "SmolAgent · GPT-4",
     year: "2025",
     url: "https://huggingface.co/maiurilorenzo/smolagent-gaia",
@@ -318,12 +346,4 @@ export const huggingFaceModels: HuggingFaceModel[] = [
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
-}
-
-export function getFeaturedProject(): Project {
-  return projects.find((p) => p.featured)!;
-}
-
-export function getHomeGridProjects(): Project[] {
-  return homeGridProjectSlugs.map((slug) => projects.find((p) => p.slug === slug)!);
 }

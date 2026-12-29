@@ -1,59 +1,98 @@
-import type { Metadata } from "next";
-import SectionLabel from "@/components/ui/SectionLabel";
-import FeaturedCaseStudy from "@/components/work/FeaturedCaseStudy";
-import HuggingFaceGrid from "@/components/work/HuggingFaceGrid";
-import ProjectsSection from "@/components/work/ProjectsSection";
-import WorkFooterCTA from "@/components/work/WorkFooterCTA";
-import WorkHeader from "@/components/work/WorkHeader";
-import { projects as allProjects } from "@/lib/data/projects";
+import Link from "next/link";
+import PageHeader from "@/components/layout/PageHeader";
+import { huggingFaceModels, projects } from "@/lib/data/projects";
+import { pageMetadata } from "@/lib/site";
+import type { Project, ProjectCategory } from "@/lib/types";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/work",
   title: "Work",
-  description:
-    "Production AI systems, open-source models, and applied research. Four years of shipped work.",
-  alternates: { canonical: "https://lorenzomaiuri.dev/work" },
-  openGraph: {
-    title: "Work — Lorenzo Maiuri",
-    description: "Production AI systems, open-source models, and applied research.",
-    url: "https://lorenzomaiuri.dev/work",
-    siteName: "Lorenzo Maiuri",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/og?title=Work&subtitle=Selected+projects+%26+case+studies",
-        width: 1200,
-        height: 630,
-        alt: "Work — Lorenzo Maiuri",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og?title=Work&subtitle=Selected+projects+%26+case+studies"],
-  },
+  description: "Projects by Lorenzo Maiuri: cloud platforms, backends, AI systems and open models.",
+  image: "work",
+});
+
+const GROUPS: { category: ProjectCategory; title: string }[] = [
+  { category: "platform", title: "Platform" },
+  { category: "ai-agents", title: "AI" },
+  { category: "data-infra", title: "Backend and data" },
+];
+
+const STATUS: Record<Project["status"], string> = {
+  "in-progress": "in progress",
+  live: "in use",
+  delivered: "delivered",
 };
 
-export default function WorkPage() {
-  // Featured project rendered as hero — excluded from the list
-  const listProjects = allProjects.filter((p) => !p.featured);
+function ProjectEntry({ project: p }: { project: Project }) {
+  return (
+    <article
+      id={p.slug}
+      className="scroll-mt-24 border-t border-foreground/15 pt-6 first:border-0 first:pt-0"
+    >
+      <h3 className="text-[1.45rem] font-bold tracking-[-0.02em] leading-tight">{p.title}</h3>
+      <p className="mt-1 text-[0.95rem] text-muted">
+        {p.duration === "ongoing" ? `Since ${p.year}` : p.year}, {STATUS[p.status]}
+        {p.client && p.type === "client" ? `, for ${p.client}` : ""}
+      </p>
+      <p className="mt-3 max-w-[62ch]">{p.description}</p>
+      {p.result && <p className="mt-2 max-w-[62ch] font-semibold">{p.result}.</p>}
+      <p className="mt-3 max-w-[70ch] text-[0.95rem] text-muted">{p.stack.join(", ")}</p>
+      {p.hasCaseStudy && (
+        <Link href={`/work/${p.slug}`} className="link mt-3 inline-block">
+          Read the case study
+        </Link>
+      )}
+      {p.slug === "lorenzobot" && (
+        <Link href="/chat" className="link mt-3 inline-block">
+          Try it
+        </Link>
+      )}
+    </article>
+  );
+}
 
+export default function WorkPage() {
   return (
     <>
-      <div className="font-mono text-[11px] text-teal uppercase tracking-[0.1em] mb-4 flex items-center gap-2">
-        <span className="w-[18px] h-px bg-teal shrink-0" />/ work
+      <PageHeader title="Work">
+        Most of these were built for clients, so names and some details are left out.
+      </PageHeader>
+
+      <div className="mt-16 sm:mt-20">
+        {GROUPS.map((group) => (
+          <section key={group.category} className="odd:bg-surface">
+            <div className="wrap grid gap-x-12 gap-y-7 py-16 sm:py-20 md:grid-cols-[13rem_1fr]">
+              <h2 className="heading">{group.title}</h2>
+              <div className="min-w-0 space-y-8">
+                {projects
+                  .filter((p) => p.categories.includes(group.category))
+                  .map((p) => (
+                    <ProjectEntry key={p.slug} project={p} />
+                  ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
+        <section className="wrap grid gap-x-12 gap-y-7 pt-16 sm:pt-20 md:grid-cols-[13rem_1fr]">
+          <h2 className="heading">Open models</h2>
+          <ul className="grid gap-x-12 gap-y-7 sm:grid-cols-2">
+            {huggingFaceModels.map((m) => (
+              <li key={m.name}>
+                <a
+                  href={m.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link text-[1.1rem]"
+                >
+                  {m.name}
+                </a>
+                <p className="mt-1.5">{m.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-
-      <WorkHeader />
-      <FeaturedCaseStudy />
-
-      <SectionLabel num="01" title="Selected projects" sub="client engagements and applied work" />
-      <ProjectsSection projects={listProjects} />
-
-      <SectionLabel num="02" title="Open models & research" sub="published on HuggingFace Hub" />
-      <HuggingFaceGrid />
-
-      <WorkFooterCTA />
     </>
   );
 }

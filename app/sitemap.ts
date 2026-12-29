@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/work/${p.slug}`,
       lastModified: new Date(`${p.year.slice(0, 4)}-01-01`),
       changeFrequency: "yearly" as const,
-      priority: p.featured ? 0.8 : 0.5,
+      priority: 0.8,
     })),
     {
       url: `${SITE_URL}/chat`,

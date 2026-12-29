@@ -11,7 +11,7 @@ jobs:
   deploy-production:
     name: Build & Deploy to Production
     runs-on: ubuntu-latest
-    environment: production  # requires manual approval in repo settings
+    environment: production # requires manual approval in repo settings
     steps:
       - uses: actions/checkout@v6
 
@@ -23,7 +23,7 @@ jobs:
       - run: npm ci
 
       - name: Build (OpenNext + Cloudflare)
-        run: npx opennextjs-cloudflare build
+        run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare populateCache local
 
       - name: Deploy to production
         run: npx wrangler deploy
