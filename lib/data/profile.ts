@@ -26,7 +26,7 @@ export const profile: ProfileData = {
       role: "AI & Software Engineering Consultant",
       org: "Self-employed · Italy / EU remote",
       description:
-        "Long-term consulting for B2B clients in pharma, SaaS, and digital automation. Work for publishers with 8M+ monthly readers, agentic workflows, NLP classifiers, LLM orchestrators, and cloud-native architectures with measurable outcomes.",
+        "Long-term consulting for B2B clients in pharma, SaaS, and digital automation. Work for publishers with 8M+ monthly readers, agentic workflows, NLP classifiers, LLM orchestrators, and cloud-native architectures.",
       badge: { kind: "current" },
     },
     {
@@ -42,7 +42,7 @@ export const profile: ProfileData = {
       role: "Software Engineer & ICT Analyst",
       org: "Pharmaidea SRL · Travagliato, IT",
       description:
-        "Led platform development across web and mobile. Built a BERT GDPR classifier (85% acc, -90% review time), migrated Oracle DWH to PostgreSQL (-100% cost, +20% perf), shipped Airflow orchestration replacing legacy middleware entirely.",
+        "Led platform development across web and mobile. Built a BERT GDPR classifier for personal data in order notes, migrated the Oracle data warehouse to PostgreSQL, shipped Airflow orchestration replacing legacy middleware entirely.",
     },
     {
       dateRange: "2023 — 2026",

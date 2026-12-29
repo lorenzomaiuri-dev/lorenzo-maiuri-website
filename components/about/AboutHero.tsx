@@ -20,8 +20,8 @@ export default function AboutHero() {
         <p className="text-[14px] leading-[1.75] text-muted mb-5">
           I design and deploy AI systems that actually run in production — not demos, not slide
           decks. I started writing code at 15, graduated with full marks, and spent three years at{" "}
-          <span className="text-foreground font-medium">Pharmaidea</span> building platforms used by
-          millions.
+          <span className="text-foreground font-medium">Pharmaidea</span> building data, web and
+          machine learning systems.
         </p>
 
         <div className="text-[15px] leading-[1.5] font-medium border-l-2 border-teal pl-4 py-2 my-4 mb-6">

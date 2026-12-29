@@ -2,14 +2,14 @@ import { cn } from "@/lib/utils";
 
 const STATS_DESKTOP = [
   { value: "8M", sup: "+", green: false, label: "monthly readers\nof client publishers" },
-  { value: "90%", sup: "", green: true, label: "reduction in manual\nprocessing time" },
+  { value: "2", sup: "", green: false, label: "clouds in production,\nAWS and GCP" },
   { value: "~5", sup: "yrs", green: false, label: "engineering\nexperience" },
-  { value: "4", sup: "+", green: false, label: "AI systems live\nin production" },
+  { value: "1000", sup: "", green: true, label: "out of 1000, AWS\nAI Practitioner" },
 ];
 
 const STATS_MOBILE = [
   { value: "8M", sup: "+", green: false, label: "monthly readers\nof client publishers" },
-  { value: "4", sup: "+", green: true, label: "AI systems live\nin production" },
+  { value: "~5", sup: "yrs", green: false, label: "engineering\nexperience" },
 ];
 
 type Props = { mobile?: boolean };

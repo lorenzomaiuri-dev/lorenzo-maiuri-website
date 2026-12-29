@@ -69,7 +69,7 @@ export const projects: Project[] = [
           num: "// 02",
           title: "Semantic chunking, not paragraph chunking",
           description:
-            "Articles were split by editorial unit (lede, body sections, pull quotes), not by fixed token windows. Retrieval quality improved measurably because the LLM received self-contained context units instead of fragments.",
+            "Articles were split by editorial unit (lede, body sections, pull quotes), not by fixed token windows. Retrieval quality improved because the LLM received self-contained context units instead of fragments.",
         },
         {
           num: "// 03",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
         },
       ],
       retrospective:
-        'The semantic chunking pass was implemented after the first quality complaints from the editorial team. In hindsight, investing in retrieval quality early would have saved roughly six weeks of prompt-engineering bandaids trying to compensate for noisy context. The mantra "retrieval beats prompting" feels obvious now, but only after the fact.\n\nThe second lesson is on cost observability: LLM token spend is non-trivial to forecast when traffic is bursty and questions vary wildly in retrieval depth. I\'d build the cost-per-conversation dashboard before launch, not after.',
+        'The semantic chunking pass was implemented after the first quality complaints from the editorial team. In hindsight, investing in retrieval quality early would have saved a lot of prompt-engineering bandaids trying to compensate for noisy context. The mantra "retrieval beats prompting" feels obvious now, but only after the fact.\n\nThe second lesson is on cost observability: LLM token spend is non-trivial to forecast when traffic is bursty and questions vary wildly in retrieval depth. I\'d build the cost-per-conversation dashboard before launch, not after.',
       stack: [
         { label: "AI / Orchestration", items: ["LlamaIndex", "Gemini", "Vertex AI"] },
         { label: "Backend", items: ["Python", "FastAPI", "SSE streaming"] },
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "Multi-tenant SaaS that ingests news from arbitrary RSS and JSON feeds, enriches them with topic extraction and metadata, and stores both content and vector embeddings on S3. The conversational layer combines tool-use and RAG dynamically — the agent decides whether to query structured filters or semantic retrieval based on the question.",
-    result: "→ Tens of thousands of articles/day · seconds-scale response",
+    result: "→ Many sources, many tenants, one platform",
     stack: [
       "Next.js",
       "TypeScript",
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "Backend AI service for a Flutter mobile app that extracts expiration dates from photos of receipts, medical prescriptions, and ID documents. Categorizes the document type, extracts the relevant date, and syncs it back to the user's calendar — all with data residency guarantees via Bedrock.",
-    result: "→ Photo-to-calendar in seconds · private inference",
+    result: "→ From photo to calendar · private inference",
     stack: ["Python", "FastAPI", "LangChain", "AWS Bedrock", "Vision LLMs", "Flutter (client)"],
   },
 
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     year: "2024",
     description:
       "Fine-tuned BERT for personal data detection, deployed into a B2B production platform for GDPR compliance workflows.",
-    result: "→ 85% accuracy · 90% less review time",
+    result: "→ Operators review only the flagged notes",
     stack: ["PyTorch", "BERT", "HuggingFace", ".NET"],
   },
 
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     year: "2023–2024",
     description:
       "Oracle → PostgreSQL migration with full ETL rewrite on Airflow and CI/CD pipeline. Restructured the warehouse model and documented downstream consumers throughout the transition.",
-    result: "→ 100% cost reduction · 20% faster queries",
+    result: "→ No more Oracle licences · ETL on Airflow",
     stack: ["PostgreSQL", "Oracle", "Airflow", "Docker", "dbt"],
   },
 
@@ -219,7 +219,7 @@ export const projects: Project[] = [
     year: "2023",
     description:
       "Real-time cost control dashboard for logistics operations with ML-based anomaly detection on shipment data. Surfaces outliers and pricing irregularities automatically.",
-    result: "→ 70% reduction in manual checking time",
+    result: "→ Finance checks only the anomalies",
     stack: ["Python", "scikit-learn", "PowerBI", "PostgreSQL"],
   },
 
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     year: "2023",
     description:
       "ML-based prioritization system integrated into a B2B platform. Ranks incoming orders by urgency and downstream impact, accelerating processing for time-critical requests.",
-    result: "→ 20% faster processing for critical orders",
+    result: "→ Urgent orders come first",
     stack: ["scikit-learn", "Python", ".NET"],
   },
 

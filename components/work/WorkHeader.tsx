@@ -1,8 +1,8 @@
 const STATS = [
   { n: "8M", sup: "+", label: "monthly readers\nof client publishers", teal: false },
-  { n: "2M", sup: "+", label: "MAU on\nflagship system", teal: false },
+  { n: "2", sup: null, label: "clouds in production,\nAWS and GCP", teal: false },
   { n: "~5", sup: "yrs", label: "engineering\nexperience", teal: true },
-  { n: "4", sup: "+", label: "systems live\nin production", teal: false },
+  { n: "4", sup: null, label: "open models on\nHugging Face", teal: false },
 ];
 
 export default function WorkHeader() {
@@ -16,7 +16,7 @@ export default function WorkHeader() {
         </h1>
         <p className="text-[15px] leading-[1.6] text-muted max-w-[520px]">
           A curated selection of production systems, open-source models, and applied research. Most
-          client work is under NDA — described here with anonymized details and verifiable outcomes.
+          client work is under NDA — described here with anonymized details.
         </p>
       </div>
 

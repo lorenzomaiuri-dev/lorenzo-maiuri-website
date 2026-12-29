@@ -1,7 +1,7 @@
 /* ─── Shared primitives ──────────────────────────────────────────────── */
 
 export type Metric = {
-  value: string; // "2M+", "85%", "live"
+  value: string; // "8M+", "live"
   label: string; // "monthly active users"
 };
 
@@ -19,7 +19,7 @@ export type Decision = {
 };
 
 export type ResultCard = {
-  value: string; // "2M+", "<180ms"
+  value: string; // "8M+", "streamed"
   label: string;
   context: string;
   headline?: boolean; // green border highlight
