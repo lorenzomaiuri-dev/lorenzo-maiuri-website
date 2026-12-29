@@ -43,7 +43,7 @@
     "next-sitemap": "^4.2.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "wrangler": "^4.176.2"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "terser": "^5.51.3"
