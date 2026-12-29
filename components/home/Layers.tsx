@@ -35,7 +35,7 @@ export default function Layers() {
         <ul className="mt-9 grid gap-x-10 gap-y-10 md:grid-cols-3">
           {LAYERS.map(({ name, Icon, text, tools, proof }) => (
             <li key={name}>
-              <Icon size={32} className="text-spot" aria-hidden="true" />
+              <Icon size={32} className="text-accent" aria-hidden="true" />
               <h3 className="mt-3 text-[1.15rem] font-extrabold">{name}</h3>
               <p className="mt-1.5 text-muted">{text}</p>
               <p className="mt-3">{tools}</p>
