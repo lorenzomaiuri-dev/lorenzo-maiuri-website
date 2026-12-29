@@ -6,29 +6,33 @@
   --font-sans: var(--font-nunito), system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --color-accent: #1d6b58;
+  /* Links, buttons, titles */
+  --color-accent: #1f4a7a;
   --color-on-accent: #ffffff;
+  /* Small touches only: icons */
+  --color-spot: #d9601a;
   /* Closing band */
-  --color-deep: #1d6b58;
+  --color-deep: #173a61;
 
-  --color-canvas: #fbf8f2;
+  --color-canvas: #fffcf7;
   /* Alternating bands */
-  --color-surface: #e2ebe2;
-  --color-foreground: #21302b;
-  --color-muted: #50605a;
-  --color-line: #cfd9d0;
+  --color-surface: #f6ecdf;
+  --color-foreground: #1c2733;
+  --color-muted: #566270;
+  --color-line: #e5d6c3;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-accent: #8ad1b9;
-  --color-on-accent: #14211c;
-  --color-deep: #1f5748;
-  --color-canvas: #1a2320;
-  --color-surface: #22302b;
-  --color-foreground: #eef3ee;
-  --color-muted: #afbfb7;
-  --color-line: #3a4a44;
+  --color-accent: #93c0f2;
+  --color-on-accent: #10202f;
+  --color-spot: #ff9c5a;
+  --color-deep: #1d4877;
+  --color-canvas: #161d26;
+  --color-surface: #1f2935;
+  --color-foreground: #f2efe9;
+  --color-muted: #b3bcc6;
+  --color-line: #384452;
 }
 
 html {

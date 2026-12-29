@@ -13,7 +13,7 @@ export default function Footer() {
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 font-bold">
             <a
               href={`mailto:${profile.contact.email}`}
-              className="rounded-full bg-white text-[#21302b] px-6 py-3 hover:opacity-90"
+              className="rounded-full bg-white text-[#1c2733] px-6 py-3 hover:opacity-90"
             >
               Send an email
             </a>

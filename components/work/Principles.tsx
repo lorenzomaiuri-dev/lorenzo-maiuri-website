@@ -13,7 +13,7 @@ export default function Principles() {
             const Icon = ICONS[i % ICONS.length];
             return (
               <li key={p.title}>
-                <Icon size={32} className="text-accent" aria-hidden="true" />
+                <Icon size={32} className="text-spot" aria-hidden="true" />
                 <h3 className="mt-3 text-[1.15rem] font-extrabold">{p.title}</h3>
                 <p className="mt-1.5 text-muted">{p.description}</p>
               </li>

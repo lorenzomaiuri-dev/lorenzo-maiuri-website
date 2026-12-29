@@ -32,7 +32,7 @@ export default function PlatformDiagram() {
         </p>
       </div>
       <figcaption className="mt-3 text-[0.9rem] text-muted">
-        Simplified. The green part is the same for every customer.
+        Simplified. The blue part is the same for every customer.
       </figcaption>
     </figure>
   );
