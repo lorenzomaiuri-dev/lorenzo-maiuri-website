@@ -1,49 +1,29 @@
 [![License][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 
-# 🌐 Lorenzo Maiuri — AI Engineer & Software Consultant
+# lorenzomaiuri.dev
 
-Welcome to the official source code of [lorenzomaiuri.dev](https://lorenzomaiuri.dev) — my personal and professional website.  
-This site is the digital hub for my business, portfolio, and technical expertise in AI, software engineering, and data solutions.
+Source code of [lorenzomaiuri.dev](https://lorenzomaiuri.dev), the website of Lorenzo Maiuri, AI & Platform Engineer.
 
-## 🚀 Features
+## Stack
 
-- **Modern Portfolio**: Clean, responsive design showcasing my projects, services, and expertise.
-- **AI-Powered Chatbot**: [LorenzoBot](https://github.com/lorenzomaiuri-dev/lorenzo-maiuri-chatbot) — an interactive assistant that answers questions about my background, skills, and offerings.
-- **Project Showcases**: Detailed pages for featured and additional projects, including tech stack, live demos, and source code links.
-- **Service Pages**: Comprehensive descriptions of consulting services, case studies, and business solutions.
-- **SEO Optimized**: Rich metadata, Open Graph, and structured data for discoverability.
-- **Accessibility & Performance**: Mobile-first, fast-loading, and accessible UI.
-- **Contact & Social Links**: Easy ways to get in touch or connect via LinkedIn, GitHub, and more.
+- [Next.js](https://nextjs.org/) (App Router) and TypeScript
+- [Tailwind CSS](https://tailwindcss.com/)
+- Cloudflare Workers through [OpenNext](https://opennext.js.org/), with infrastructure in Terraform (`infra/`)
+- Chat backend: [lorenzo-maiuri-chatbot](https://github.com/lorenzomaiuri-dev/lorenzo-maiuri-chatbot)
 
-## 🛠 Tech Stack
+## Development
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router, SSR, API routes)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/), custom CSS, and utility classes
-- **Animation**: [Framer Motion](https://www.framer.com/motion/) for smooth UI transitions
-- **Icons**: [Lucide](https://lucide.dev/) and [React Icons](https://react-icons.github.io/react-icons/)
-- **Chatbot**: Custom React components, API integration, and context-aware actions
-- **Deployment**: [Cloudflare Pages](https://pages.cloudflare.com/) & [OpenNext](https://open-next.js.org/)
-- **SEO**: [next-seo](https://github.com/garmeeh/next-seo), sitemap, and structured data
-- **TypeScript**: Full type safety across the codebase
-- **Testing & Linting**: ESLint, Prettier, and strict TypeScript config
+```bash
+npm install
+npm run dev
+```
 
-## 📂 Project Structure
+The chat needs `BACKEND_API_URL` and `BACKEND_API_KEY`.
 
-- `app/` — Next.js app directory (pages, layouts, API routes)
-- `components/` — Reusable UI and feature components
-- `content/` — Project and service data (JSON)
-- `lib/` — Utilities, types, and hooks
-- `public/` — Static assets (images, favicon, sitemap)
-- `app/globals.css` — Global styles and Tailwind config
+## Content
 
-## 📬 Contact
-
-Interested in working together or want to know more?
-
-- Email: [contact@lorenzomaiuri.dev](mailto:contact@lorenzomaiuri.dev)
-- LinkedIn: [linkedin.com/in/maiurilorenzo](https://www.linkedin.com/in/maiurilorenzo/)
-- GitHub: [github.com/lorenzomaiuri-dev](https://github.com/lorenzomaiuri-dev)
+Texts live in `lib/data/`: `profile.ts` (bio, experience, contacts) and `projects.ts` (projects and case studies). To add a portrait, put it in `public/` and set `meta.photo` in `profile.ts`.
 
 ## 🙏 Acknowledgements
 
