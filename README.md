@@ -19,6 +19,8 @@ npm install
 npm run dev
 ```
 
+Pre-commit hooks (Biome, type check, gitleaks, OSV-Scanner) are installed by `npm install` and need [uv](https://docs.astral.sh/uv/).
+
 The chat needs `BACKEND_API_URL` and `BACKEND_API_KEY`.
 
 ## Content

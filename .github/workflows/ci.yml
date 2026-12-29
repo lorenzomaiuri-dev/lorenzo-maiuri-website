@@ -55,3 +55,18 @@ jobs:
           # but some code paths reference them; CI should still compile cleanly.
           BACKEND_API_URL: https://placeholder.example.com
           BACKEND_API_KEY: ci-build-placeholder
+
+  security:
+    name: Secrets and vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - run: pipx run pre-commit run --all-files
+        env:
+          SKIP: typecheck # has its own job
