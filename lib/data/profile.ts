@@ -3,14 +3,14 @@ import type { ProfileData } from "@/lib/types";
 export const profile: ProfileData = {
   meta: {
     name: "Lorenzo Maiuri",
-    location: "Brescia, IT",
-    remote: "EU + global",
-    languages: "IT · EN",
+    location: "Brescia, Italy",
+    remote: "EU",
+    languages: "Italian, English",
     availability: "2027",
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/maiurilorenzo/" },
       { label: "GitHub", url: "https://github.com/lorenzomaiuri-dev" },
-      { label: "HuggingFace", url: "https://huggingface.co/maiurilorenzo" },
+      { label: "Hugging Face", url: "https://huggingface.co/maiurilorenzo" },
       { label: "Kaggle", url: "https://www.kaggle.com/lorenzomaiuri" },
     ],
   },
@@ -22,138 +22,71 @@ export const profile: ProfileData = {
 
   timeline: [
     {
-      dateRange: "2025 — present",
-      role: "AI & Software Engineering Consultant",
-      org: "Self-employed · Italy / EU remote",
+      dateRange: "2025 to now",
+      role: "AI & Platform Engineer",
+      org: "Freelance",
       description:
-        "Long-term consulting for B2B clients in pharma, SaaS, and digital automation. Work for publishers with 8M+ monthly readers, agentic workflows, NLP classifiers, LLM orchestrators, and cloud-native architectures.",
-      badge: { kind: "current" },
+        "A digital newspaper platform that runs in each customer's cloud, a news chatbot, a multi-tenant RAG platform and a document AI service.",
     },
     {
-      dateRange: "2026 — present",
-      role: "MSc Artificial Intelligence",
-      org: "Università degli Studi di Verona · Verona",
+      dateRange: "2025 to 2026",
+      role: "Technical trainer",
+      org: "Freelance, alongside the projects",
       description:
-        "Focus on production ML systems, agentic architectures, and applied research. Running in parallel with consulting work.",
-      badge: { kind: "studying" },
+        "A course on React and Claude for a team that had written most of its code with AI, and one on AWS development.",
     },
     {
-      dateRange: "2022 — 2025",
+      dateRange: "2022 to 2025",
       role: "Software Engineer & ICT Analyst",
-      org: "Pharmaidea SRL · Travagliato, IT",
+      org: "Pharmaidea",
       description:
-        "Led platform development across web and mobile. Built a BERT GDPR classifier for personal data in order notes, migrated the Oracle data warehouse to PostgreSQL, shipped Airflow orchestration replacing legacy middleware entirely.",
+        "Moved the data warehouse from Oracle to PostgreSQL, trained a model that finds personal data in order notes, brought in CI/CD and automated tests, and moved the mobile app to .NET MAUI.",
+    },
+  ],
+
+  education: [
+    {
+      dateRange: "2026 to now",
+      role: "Master's degree in Artificial Intelligence",
+      org: "Università degli Studi di Verona",
+      description: "",
     },
     {
-      dateRange: "2023 — 2026",
-      role: "BSc Mathematics & Computer Science",
-      org: "Universita Cattolica del Sacro Cuore · Brescia",
-      description:
-        "Graduated 2026. Solid foundation in mathematical modeling, algorithms, and software architecture — built alongside professional experience.",
+      dateRange: "2023 to 2026",
+      role: "Bachelor's degree in Mathematics and Computer Science",
+      org: "Università Cattolica del Sacro Cuore, Brescia",
+      description: "",
     },
     {
-      dateRange: "2016 — 2021",
-      role: "Computer Science Technician",
-      org: "IIS Marzoli · Palazzolo S/O, IT",
+      dateRange: "2016 to 2021",
+      role: "Technical diploma in Computer Science, 100/100",
+      org: "IIS Marzoli, Palazzolo sull'Oglio",
       description:
-        'Graduated 100/100. Won the "Storie di Alternanza" contest (Camera di Commercio di Brescia) with a cloud-controlled IoT alarm clock — first shipped system, first prize.',
+        "First system I ever shipped: a cloud-controlled alarm clock, first prize in a Brescia Chamber of Commerce contest.",
     },
   ],
 
   principles: [
     {
-      num: "// 01",
-      title: "Production beats prototypes",
+      title: "Start simple",
       description:
-        "A demo that works in a notebook is not a system. I optimize for what runs reliably under real load — with monitoring, fallbacks, and clear operational boundaries. If it doesn't ship, it doesn't count.",
-      featured: true,
+        "I look for the plainest design that solves the problem, and I'll say so when a piece of technology isn't worth its cost.",
     },
     {
-      num: "// 02",
-      title: "Business value, not stack flexing",
+      title: "Write it down",
       description:
-        "The best architecture is the simplest one that solves the problem. I'll push back on tech you don't need — and double down on what actually moves the metric.",
+        "Decisions, trade-offs and weekly progress go in writing, so nobody has to chase me to know where things are.",
     },
     {
-      num: "// 03",
-      title: "Direct, async-first communication",
+      title: "Leave it usable",
       description:
-        "Clear weekly updates, decisions in writing, no surprise overruns. You always know what I'm building and why — before it's a problem.",
-    },
-    {
-      num: "// 04",
-      title: "Long-term thinking, even short-term",
-      description:
-        "I write code other engineers will inherit. Documentation, CI/CD, and clean handoffs are part of the deliverable — not extras billed at the end.",
-    },
-  ],
-
-  scores: [
-    {
-      score: "1000",
-      denominator: "/1k",
-      title: "AWS Certified AI Practitioner",
-      org: "Early Adopter · 2025",
-    },
-    {
-      score: "100",
-      denominator: "/100",
-      title: "Computer Science Technician",
-      org: "IIS Marzoli · 2021",
+        "Someone else will work on this code. Tests, documentation and automated releases are part of the job.",
     },
   ],
 
   credentials: [
-    {
-      heading: "Education",
-      items: [
-        {
-          title: "MSc Artificial Intelligence",
-          org: "Università degli Studi di Verona · in progress",
-          year: "2026+",
-          tealYear: true,
-          recent: true,
-        },
-        {
-          title: "BSc Mathematics & Computer Science",
-          org: "Universita Cattolica del Sacro Cuore",
-          year: "2023—26",
-          recent: true,
-        },
-      ],
-    },
-    {
-      heading: "Teaching & mentoring",
-      items: [
-        {
-          title: "AWS Cloud Developer Associate — trainer",
-          org: "Corporate training",
-          recent: true,
-          year: "2025-2026",
-        },
-      ],
-    },
-    {
-      heading: "Certifications & awards",
-      items: [
-        {
-          title: "HuggingFace Agents Course",
-          org: "Certificate of Excellence · GAIA benchmark",
-          year: "2025",
-          recent: true,
-        },
-        {
-          title: "Machine Learning Scientist · Python",
-          org: "DataCamp professional track",
-          year: "2024",
-          recent: true,
-        },
-        {
-          title: "Storie di Alternanza · 1st prize",
-          org: "Camera di Commercio di Brescia",
-          year: "2019",
-        },
-      ],
-    },
+    { title: "AWS Certified AI Practitioner", org: "Score 1000/1000, Early Adopter", year: "2025" },
+    { title: "Hugging Face Agents Course", org: "Certificate of Excellence", year: "2025" },
+    { title: "Machine Learning Scientist with Python", org: "DataCamp", year: "2024" },
   ],
 };

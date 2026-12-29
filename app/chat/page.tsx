@@ -1,33 +1,30 @@
-import type { Metadata } from "next";
 import ChatApp from "@/components/chat/ChatApp";
+import PageHeader from "@/components/layout/PageHeader";
+import { chatbotMeta } from "@/lib/data/chatbot-meta";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Chat",
+export const metadata = pageMetadata({
+  path: "/chat",
+  title: "LorenzoBot",
   description:
-    "LorenzoBot — AI assistant trained on my work, stack, and approach. Ask about projects, availability, or how I approach a problem.",
-  alternates: { canonical: "https://lorenzomaiuri.dev/chat" },
-  openGraph: {
-    title: "Chat with LorenzoBot — Lorenzo Maiuri",
-    description: "Ask about projects, stack, availability, or how I approach a problem.",
-    url: "https://lorenzomaiuri.dev/chat",
-    siteName: "Lorenzo Maiuri",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/og?title=Chat&subtitle=Talk+to+LorenzoBot",
-        width: 1200,
-        height: 630,
-        alt: "LorenzoBot — AI assistant",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og?title=Chat&subtitle=Talk+to+LorenzoBot"],
-  },
-};
+    "Ask LorenzoBot about Lorenzo Maiuri's projects, skills and availability. It links to its sources.",
+  image: { title: "LorenzoBot", subtitle: "Ask about my work" },
+});
 
 export default function ChatPage() {
-  return <ChatApp />;
+  return (
+    <>
+      <PageHeader title="Ask LorenzoBot">
+        An assistant I built that knows my projects, skills and availability. It searches them
+        before answering and links to what it used.
+      </PageHeader>
+      <div className="wrap mt-12 sm:mt-16">
+        <ChatApp />
+        <p className="mt-4 max-w-[70ch] text-[0.95rem] text-muted">
+          Conversations are saved so the bot can remember the thread, and answers are generated with{" "}
+          {chatbotMeta.model}. Please don&apos;t share personal or confidential information.
+        </p>
+      </div>
+    </>
+  );
 }

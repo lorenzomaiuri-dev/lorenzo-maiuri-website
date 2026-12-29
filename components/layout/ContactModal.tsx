@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCalendar, IconCheck, IconCopy, IconX } from "@tabler/icons-react";
+import { IconX } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { useContactModal } from "@/lib/context/contact-modal-context";
 import { profile } from "@/lib/data/profile";
@@ -34,93 +34,69 @@ export default function ContactModal() {
   };
 
   return (
-    <>
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: intentional — backdrop div dismisses modal on click */}
+    // biome-ignore lint/a11y/noStaticElementInteractions: intentional — clicking the backdrop closes the dialog
+    <div
+      ref={overlayRef}
+      onClick={(e) => {
+        if (e.target === overlayRef.current) closeModal();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") closeModal();
+      }}
+      className="fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center sm:px-4"
+      role="presentation"
+    >
       <div
-        ref={overlayRef}
-        onClick={(e) => {
-          if (e.target === overlayRef.current) closeModal();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") closeModal();
-        }}
-        className="fixed inset-0 z-50 bg-canvas/80 backdrop-blur-sm flex items-end sm:items-center justify-center px-4"
-        role="presentation"
+        className="relative w-full sm:max-w-lg bg-canvas text-foreground p-7 sm:p-9"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-title"
       >
-        {/* Panel — bottom sheet on mobile, centered card on desktop */}
-        <div
-          className="w-full sm:max-w-md bg-surface border border-hairline border-outline-sub rounded-lg sm:rounded-lg rounded-b-none sm:rounded-b-lg p-6 relative"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Get in touch"
+        <button
+          type="button"
+          onClick={closeModal}
+          // biome-ignore lint/a11y/noAutofocus: intentional — moves focus into the dialog when it opens
+          autoFocus
+          className="absolute top-5 right-5 p-1.5 cursor-pointer"
+          aria-label="Close"
         >
-          {/* Close */}
+          <IconX size={22} />
+        </button>
+
+        <h2 id="contact-title" className="heading pr-10">
+          Tell me what you&apos;re building
+        </h2>
+        <p className="mt-3 text-muted">
+          Write me a few lines, or book half an hour to talk it through. I usually reply within a
+          day.
+        </p>
+
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+          <a href={`mailto:${profile.contact.email}`} className="button button-page">
+            Send an email
+          </a>
+          <a
+            href={profile.contact.calUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link font-semibold"
+          >
+            Book a call
+          </a>
+        </div>
+
+        <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem]">
+          <span>{profile.contact.email}</span>
           <button
             type="button"
-            onClick={closeModal}
-            className="absolute top-4 right-4 text-muted hover:text-foreground transition-colors cursor-pointer"
-            aria-label="Close"
+            onClick={copyEmail}
+            className="link cursor-pointer"
+            aria-live="polite"
           >
-            <IconX size={16} />
+            {copied ? "Copied" : "Copy"}
           </button>
-
-          {/* Teal left bar */}
-          <div className="absolute top-0 left-0 w-[3px] h-full bg-teal rounded-l-lg" />
-
-          {/* Header */}
-          <div className="font-mono text-[11px] text-teal uppercase tracking-widest mb-1 flex items-center gap-2 pl-1">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-teal animate-dot-pulse" />
-            Let&apos;s build
-          </div>
-          <h2 className="text-xl font-semibold mb-1 leading-snug pl-1">Have a project in mind?</h2>
-          <p className="text-[13px] text-muted leading-relaxed mb-6 pl-1">
-            No sales call — just a 30-minute technical chat. I&apos;ll come prepared with questions
-            about your stack and goals.
-          </p>
-          <p className="font-mono text-[11px] text-muted mb-6 pl-1">
-            {"// typically responds within 24h · async-first · EU timezone"}
-          </p>
-
-          {/* Actions */}
-          <div className="flex flex-col gap-3">
-            {/* Cal.com */}
-            <a
-              href={profile.contact.calUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 font-mono text-xs bg-foreground text-canvas px-4 py-3 rounded-sm hover:opacity-90 transition-opacity"
-            >
-              <IconCalendar size={14} />
-              Book a 30-min chat
-            </a>
-
-            {/* Email copy */}
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="flex items-center justify-center gap-2 font-mono text-xs bg-transparent text-foreground border border-hairline border-outline px-4 py-3 rounded-sm hover:border-teal hover:text-teal transition-colors cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <IconCheck size={14} className="text-green" /> Copied!
-                </>
-              ) : (
-                <>
-                  <IconCopy size={14} /> {profile.contact.email}
-                </>
-              )}
-            </button>
-
-            {/* Mailto fallback */}
-            <a
-              href={`mailto:${profile.contact.email}`}
-              className="text-center font-mono text-[10px] text-muted hover:text-teal transition-colors"
-            >
-              or open in mail client →
-            </a>
-          </div>
-        </div>
+        </p>
       </div>
-    </>
+    </div>
   );
 }

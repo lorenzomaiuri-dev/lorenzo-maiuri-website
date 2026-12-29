@@ -1,174 +1,125 @@
 @import "tailwindcss";
 
-/* ─── Design tokens ──────────────────────────────────────────────────── */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
-  /* Fonts — injected by next/font as CSS vars on <html> */
-  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Accent colors — fixed across themes (light overrides teal below) */
-  --color-teal: #2dd4bf; /* status · live · identity · navigable */
-  --color-green: #22c55e; /* metrics only */
+  /* Same in both themes */
+  --color-accent: #ffcf24;
+  --color-ink: #16171b;
 
-  /* Semantic backgrounds — dark defaults */
-  --color-canvas: #0a0b0d;
-  --color-surface: #14161a;
-  --color-inset: #1c1f24;
-
-  /* Semantic text */
-  --color-foreground: #e8e9ea;
-  --color-muted: #8a8d96;
-
-  /* Semantic borders */
-  --color-outline: #3d4047;
-  --color-outline-sub: #292b30;
-  --color-outline-faint: #1d1f23;
-
-  /* Border radius */
-  --radius-sm: 0.25rem; /* 4px */
-  --radius-md: 0.5rem; /* 8px */
-  --radius-lg: 0.75rem; /* 12px */
-}
-
-/* ─── Light mode ─────────────────────────────────────────────────────── */
-[data-theme="light"] {
   --color-canvas: #ffffff;
-  --color-surface: #f4f5f7;
-  --color-inset: #ecedf0;
-  --color-foreground: #0f1011;
-  --color-muted: #5a5d68;
-  --color-outline: #c4c6cf;
-  --color-outline-sub: #d8dae2;
-  --color-outline-faint: #e8eaed;
-  /* Darken teal for AA contrast on light backgrounds */
-  --color-teal: #0d9488;
+  --color-surface: #f3f3f1;
+  --color-foreground: #16171b;
+  --color-muted: #595c64;
+  --color-line: #d4d4d0;
 }
 
-/* ─── Base ───────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #16171b;
+  --color-surface: #212329;
+  --color-foreground: #f1f1ee;
+  --color-muted: #a9acb4;
+  --color-line: #3a3d45;
+}
+
 html {
   background-color: var(--color-canvas);
   color: var(--color-foreground);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-size: 17px;
+  line-height: 1.55;
 }
 
-* {
-  box-sizing: border-box;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-/* ─── Animations ─────────────────────────────────────────────────────── */
-@keyframes dot-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
+p {
+  text-wrap: pretty;
 }
 
-@keyframes cursor-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+@keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
-  to {
-    opacity: 1;
+
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .heading {
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    background: var(--color-ink);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .button:hover {
+    background: #3a3c44;
+  }
+  [data-theme="dark"] .button-page {
+    background: var(--color-accent);
+    color: var(--color-ink);
   }
 }
 
-@keyframes typing-bounce {
-  0%,
-  60%,
-  100% {
-    opacity: 0.3;
-    transform: translateY(0);
-  }
-  30% {
-    opacity: 1;
-    transform: translateY(-2px);
-  }
-}
-
-/* ─── Utilities ──────────────────────────────────────────────────────── */
 @layer utilities {
-  .border.border-hairline {
-    border-width: 0.5px;
-  }
-  .border-t.border-hairline,
-  .border-y.border-hairline {
-    border-top-width: 0.5px;
-  }
-  .border-b.border-hairline,
-  .border-y.border-hairline {
-    border-bottom-width: 0.5px;
-  }
-  .border-l.border-hairline {
-    border-left-width: 0.5px;
-  }
-  .border-r.border-hairline {
-    border-right-width: 0.5px;
-  }
-
-  .animate-dot-pulse {
-    animation: dot-pulse 2s infinite;
-  }
   .animate-blink {
-    animation: cursor-blink 0.8s infinite;
+    animation: blink 1s steps(1) infinite;
   }
-  .animate-blink-slow {
-    animation: cursor-blink 0.9s infinite;
-  }
+}
 
-  .animate-fade-in {
-    animation: fade-in 0.3s ease;
-  }
-
-  .animate-typing-1 {
-    animation: typing-bounce 1.4s ease infinite;
-  }
-  .animate-typing-2 {
-    animation: typing-bounce 1.4s ease 0.2s infinite;
-  }
-  .animate-typing-3 {
-    animation: typing-bounce 1.4s ease 0.4s infinite;
-  }
-
-  /* Hide scrollbar for Chrome, Safari and Opera */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Hide scrollbar for IE, Edge and Firefox */
-  .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
-  }
-
-  /* Mono label patterns */
-  .mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  .mono-meta {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    color: var(--color-muted);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

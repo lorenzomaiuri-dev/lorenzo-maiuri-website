@@ -33,12 +33,16 @@ function makeProjectFile(p: (typeof projects)[0]): TerminalNode {
     ...(p.client ? [{ key: "client", val: p.client }] : []),
     { key: "role", val: p.role },
     { key: "stack", val: p.stack.slice(0, 5).join(" · ") },
-    ...(p.metrics?.[0] ? [{ key: p.metrics[0].label.split(" ")[0], val: p.metrics[0].value }] : []),
-    ...(p.result ? [{ key: "result", val: p.result.replace("→ ", "") }] : []),
+    ...(p.result ? [{ key: "result", val: p.result }] : []),
     {
       key: "status",
-      val: p.status === "live" ? "● in production" : "○ delivered",
-      valCls: p.status === "live" ? "val" : "dim",
+      val:
+        p.status === "delivered"
+          ? "○ delivered"
+          : p.status === "live"
+            ? "● in use"
+            : "● in progress",
+      valCls: p.status === "delivered" ? "dim" : "val",
     },
   ];
   return {
@@ -112,7 +116,7 @@ export const terminalFS: Extract<TerminalNode, { type: "dir" }> = {
     {
       type: "file",
       name: "about.md",
-      content: `AI engineer · 5 yrs · ${profile.meta.location} · ships production systems.\n— Engineer first, consultant by necessity.`,
+      content: `AI & Platform Engineer · ${profile.meta.location}\nI build AI products and the platforms they run on.`,
     },
     {
       type: "file",
@@ -137,8 +141,7 @@ export const terminalFS: Extract<TerminalNode, { type: "dir" }> = {
       type: "file",
       name: "cv.pdf",
       executable: true,
-      // TODO: replace with real CV PDF URL once uploaded
-      content: "// CV download coming soon",
+      content: "run ./cv to download it",
     },
     {
       type: "file",

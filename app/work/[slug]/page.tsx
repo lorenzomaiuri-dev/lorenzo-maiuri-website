@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArchDiagram from "@/components/case-study/ArchDiagram";
-import CaseBody from "@/components/case-study/CaseBody";
-import CaseBreadcrumb from "@/components/case-study/CaseBreadcrumb";
-import CaseHero from "@/components/case-study/CaseHero";
-import CaseStackSection from "@/components/case-study/CaseStackSection";
-import CaseStudyFooterCTA from "@/components/case-study/CaseStudyFooterCTA";
-import DecisionsList from "@/components/case-study/DecisionsList";
-import ProjectNav from "@/components/case-study/ProjectNav";
-import PullQuote from "@/components/case-study/PullQuote";
-import ResultsGrid from "@/components/case-study/ResultsGrid";
+import PageHeader from "@/components/layout/PageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import SectionLabel from "@/components/ui/SectionLabel";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
-
-const SITE_URL = "https://lorenzomaiuri.dev";
-
-function truncate(s: string, max: number): string {
-  return s.length <= max ? s : `${s.slice(0, max).trimEnd()}…`;
-}
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,25 +17,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProjectBySlug(slug);
   if (!p) return {};
-  const ogImage = `/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(p.tags)}&kind=work`;
-  return {
+  return pageMetadata({
+    path: `/work/${slug}`,
     title: p.title,
-    description: truncate(p.description, 157),
-    alternates: { canonical: `${SITE_URL}/work/${slug}` },
-    openGraph: {
-      title: `${p.title} — Lorenzo Maiuri`,
-      description: truncate(p.description, 107),
-      url: `${SITE_URL}/work/${slug}`,
-      siteName: "Lorenzo Maiuri",
-      locale: "en_US",
-      type: "article",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: p.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      images: [ogImage],
-    },
-  };
+    description: p.summary ?? p.description,
+    image: { title: p.title, subtitle: "Case study" },
+    type: "article",
+  });
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-x-12 gap-y-5 md:grid-cols-[13rem_1fr]">
+      <h2 className="text-[1.5rem] font-bold tracking-[-0.02em] leading-tight">{title}</h2>
+      <div className="min-w-0">{children}</div>
+    </section>
+  );
+}
+
+function Prose({ text }: { text: string }) {
+  return (
+    <div className="max-w-[64ch] space-y-4 text-[1.08rem]">
+      {text
+        .split("\n\n")
+        .filter(Boolean)
+        .map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+    </div>
+  );
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -58,19 +55,14 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!p?.hasCaseStudy || !p.caseStudy) notFound();
 
   const cs = p.caseStudy;
-
-  // Adjacent case studies for prev/next nav
-  const caseStudies = projects.filter((x) => x.hasCaseStudy);
-  const idx = caseStudies.findIndex((x) => x.slug === slug);
-  const prev = idx > 0 ? caseStudies[idx - 1] : null;
-  const next = idx < caseStudies.length - 1 ? caseStudies[idx + 1] : null;
+  const url = `${SITE_URL}/work/${slug}`;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Work", item: `${SITE_URL}/work` },
-      { "@type": "ListItem", position: 2, name: p.title, item: `${SITE_URL}/work/${slug}` },
+      { "@type": "ListItem", position: 2, name: p.title, item: url },
     ],
   };
 
@@ -78,44 +70,79 @@ export default async function CaseStudyPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: p.title,
-    description: truncate(p.description, 157),
-    author: { "@type": "Person", name: "Lorenzo Maiuri" },
+    description: p.description,
+    author: { "@type": "Person", name: SITE_NAME },
     datePublished: `${p.year.slice(0, 4)}-01-01`,
-    image: `${SITE_URL}/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(p.tags)}&kind=work`,
+    image: `${SITE_URL}/og?${new URLSearchParams({ title: p.title, subtitle: "Case study" })}`,
     keywords: p.tags,
-    url: `${SITE_URL}/work/${slug}`,
+    url,
   };
 
   return (
     <>
       <JsonLd data={[breadcrumbSchema, techArticleSchema]} />
-      <CaseBreadcrumb slug={slug} />
-      <CaseHero project={p} />
+      <PageHeader title={p.title}>
+        <p>{p.description}</p>
+        <p className="mt-4 text-[1rem]">
+          For {p.client}. {p.duration === "ongoing" ? `Since ${p.year}` : p.year}, as {p.role}.
+        </p>
+      </PageHeader>
 
-      <SectionLabel num="01" title="The challenge" sub="why this problem was worth solving" />
-      <CaseBody text={cs.challenge} />
-      {cs.pullQuote && <PullQuote text={cs.pullQuote} />}
+      <div className="wrap mt-16 sm:mt-20 space-y-16">
+        <Section title="The problem">
+          <Prose text={cs.challenge} />
+          {cs.pullQuote && (
+            <p className="mt-8 max-w-[34ch] text-[1.6rem] font-bold leading-snug tracking-[-0.02em]">
+              {cs.pullQuote}
+            </p>
+          )}
+        </Section>
 
-      <SectionLabel
-        num="02"
-        title="Approach & architecture"
-        sub="technical design and system components"
-      />
-      <CaseBody text={cs.approach} />
-      {cs.architecture && <ArchDiagram data={cs.architecture} />}
+        <Section title="How it works">
+          <Prose text={cs.approach} />
+          {cs.architecture && <ArchDiagram data={cs.architecture} />}
+        </Section>
 
-      <SectionLabel num="03" title="Implementation decisions" sub="the trade-offs that mattered" />
-      <DecisionsList decisions={cs.decisions} />
-      <CaseStackSection stack={cs.stack} />
+        <Section title="Decisions">
+          <dl className="space-y-7">
+            {cs.decisions.map((d) => (
+              <div key={d.title}>
+                <dt className="text-[1.15rem] font-bold">{d.title}</dt>
+                <dd className="mt-1 max-w-[64ch]">{d.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
 
-      <SectionLabel num="04" title="Results" sub="what runs in production" />
-      <ResultsGrid results={cs.results} />
+        <Section title="In production">
+          <ul className="space-y-3 text-[1.08rem]">
+            {cs.results.map((r) => (
+              <li key={r.value} className="max-w-[64ch]">
+                <strong className="font-bold">{r.value}:</strong> {r.label}. {r.context}.
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <SectionLabel num="05" title="What I'd do differently" sub="honest retrospective" />
-      <CaseBody text={cs.retrospective} />
+        <Section title="What I'd do differently">
+          <Prose text={cs.retrospective} />
+        </Section>
 
-      <ProjectNav prev={prev} next={next} />
-      <CaseStudyFooterCTA />
+        <Section title="Built with">
+          <dl className="space-y-1.5">
+            {cs.stack.map((g) => (
+              <div key={g.label} className="grid gap-x-6 sm:grid-cols-[11rem_1fr]">
+                <dt className="text-muted">{g.label}</dt>
+                <dd>{g.items.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Link href="/work" className="link inline-block font-semibold text-[1.1rem]">
+          All projects
+        </Link>
+      </div>
     </>
   );
 }

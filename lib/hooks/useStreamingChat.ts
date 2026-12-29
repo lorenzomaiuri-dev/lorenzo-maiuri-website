@@ -14,8 +14,7 @@ import type {
 
 const WELCOME: StreamingMessage = {
   role: "assistant",
-  content:
-    "Hi — I'm **LorenzoBot**, an AI assistant that knows Lorenzo's work in detail. Ask about projects, stack, availability, or how he approaches a problem. I'll cite my sources.",
+  content: "Hi, I'm LorenzoBot. Ask me about Lorenzo's projects, skills or availability.",
 };
 
 // ── Reducer ───────────────────────────────────────────────────────────────────

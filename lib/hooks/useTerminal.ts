@@ -121,7 +121,7 @@ export function useTerminal({ onHire, onTheme, onExit, onNavigate }: Options) {
       push(
         multi(
           {
-            t: `${profile.meta.name} · AI engineer & software consultant · ${profile.meta.location} · `,
+            t: `${profile.meta.name} · AI & Platform Engineer · ${profile.meta.location} · `,
           },
           { t: `available ${profile.meta.availability}`, c: "val" },
         ),

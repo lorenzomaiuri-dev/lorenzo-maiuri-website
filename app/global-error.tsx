@@ -1,45 +1,33 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 
-interface GlobalErrorProps {
-  error: Error;
-  reset: () => void;
-}
+type Props = { error: Error; reset: () => void };
 
-export default function GlobalError({ error, reset }: GlobalErrorProps) {
+/** Replaces the whole document, so it can't rely on the site's stylesheet. */
+export default function GlobalError({ error, reset }: Props) {
   useEffect(() => {
-    console.error("Global server-side error caught:", error);
+    console.error(error);
   }, [error]);
 
   return (
     <html lang="en">
-      <body>
-        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white px-4 py-12">
-          <h1 className="text-6xl md:text-8xl font-bold text-red-500 mb-4">500</h1>
-          <h2 className="text-2xl md:text-4xl font-semibold text-gray-100 mb-6 text-center">
-            A Server Error Occurred!
-          </h2>
-          <p className="text-lg md:text-xl text-gray-300 mb-8 text-center max-w-md">
-            We&apos;re experiencing technical difficulties on our end. Please try again later.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <button
-              type="button"
-              onClick={() => reset()}
-              className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-black"
-            >
-              Try Again
-            </button>
-            <Link
-              href="/"
-              className="px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg shadow-lg hover:bg-gray-800 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-black text-center"
-            >
-              Go Back Home
-            </Link>
-          </div>
-        </div>
+      <body
+        style={{
+          margin: 0,
+          minHeight: "100vh",
+          padding: "3rem 1.5rem",
+          boxSizing: "border-box",
+          background: "#ffcf24",
+          color: "#16171b",
+          fontFamily: "system-ui, sans-serif",
+        }}
+      >
+        <h1>The site failed to load.</h1>
+        <p>Try again in a moment.</p>
+        <button type="button" onClick={reset} style={{ font: "inherit", padding: "0.6rem 1.2rem" }}>
+          Try again
+        </button>
       </body>
     </html>
   );
