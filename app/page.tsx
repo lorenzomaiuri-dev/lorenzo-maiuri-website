@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import Layers from "@/components/home/Layers";
+import Portrait from "@/components/home/Portrait";
 import SelectedWork from "@/components/home/SelectedWork";
 import Principles from "@/components/work/Principles";
 import { profile } from "@/lib/data/profile";
@@ -11,9 +11,7 @@ export const metadata = pageMetadata({ path: "", description: DESCRIPTION });
 export default function Home() {
   return (
     <>
-      <header
-        className={`wrap pt-16 sm:pt-24 text-center ${profile.meta.photo ? "" : "pb-20 sm:pb-28"}`}
-      >
+      <header className="wrap pt-16 pb-20 text-center sm:pt-24">
         <h1 className="display">
           {profile.meta.name}
           <span className="block text-accent">{ROLE}</span>
@@ -30,16 +28,7 @@ export default function Home() {
             Download CV
           </a>
         </p>
-        {profile.meta.photo && (
-          <Image
-            src={profile.meta.photo}
-            alt="Lorenzo Maiuri"
-            width={720}
-            height={720}
-            className="mx-auto mt-12 w-full max-w-[22rem] h-auto"
-            priority
-          />
-        )}
+        <Portrait />
       </header>
 
       <Layers />
