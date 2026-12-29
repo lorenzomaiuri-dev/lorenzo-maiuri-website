@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import ArchDiagram from "@/components/case-study/ArchDiagram";
 import PageHeader from "@/components/layout/PageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import PageMapDrawing from "@/components/work/PageMapDrawing";
 import PlatformDiagram from "@/components/work/PlatformDiagram";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -89,12 +88,6 @@ export default async function CaseStudyPage({ params }: Props) {
           For {p.client}. {p.duration === "ongoing" ? `Since ${p.year}` : p.year}, as {p.role}.
         </p>
       </PageHeader>
-
-      {slug === "newspaper-platform" && (
-        <div className="wrap mt-12">
-          <PageMapDrawing />
-        </div>
-      )}
 
       <div className="wrap mt-16 sm:mt-20 space-y-16">
         <Section title="The problem">

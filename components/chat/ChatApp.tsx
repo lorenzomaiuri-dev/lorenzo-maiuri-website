@@ -166,11 +166,7 @@ export default function ChatApp() {
               )}
 
               {msg.isError && isLast && (
-                <button
-                  type="button"
-                  onClick={retry}
-                  className="link self-start cursor-pointer"
-                >
+                <button type="button" onClick={retry} className="link self-start cursor-pointer">
                   Try again
                 </button>
               )}

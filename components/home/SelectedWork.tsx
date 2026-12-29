@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PageMapDrawing from "@/components/work/PageMapDrawing";
 import { getProjectBySlug, homeProjectSlugs } from "@/lib/data/projects";
 import type { Project } from "@/lib/types";
 
@@ -17,10 +16,9 @@ export default function SelectedWork() {
         <article className="mt-10">
           <h3 className="text-[1.5rem] font-bold tracking-[-0.02em]">{platform.title}</h3>
           <p className="mt-2 max-w-[64ch]">{platform.description}</p>
-          <Link href="/work/newspaper-platform" className="link mt-3 mb-8 inline-block">
+          <Link href="/work/newspaper-platform" className="link mt-3 inline-block">
             Read the case study
           </Link>
-          <PageMapDrawing />
         </article>
       )}
 
