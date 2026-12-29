@@ -25,9 +25,9 @@ export const projects: Project[] = [
       "GitHub Actions",
     ],
     metrics: [
-      { value: "8M+", label: "monthly readers reached" },
-      { value: "<3s", label: "end-to-end response time" },
-      { value: "99.9%", label: "uptime SLA" },
+      { value: "8M+", label: "monthly readers of the publisher" },
+      { value: "cited", label: "answers grounded in the archive" },
+      { value: "GCP", label: "serverless on Cloud Run" },
       { value: "live", label: "real-time news corpus" },
     ],
     featured: true,
@@ -87,20 +87,20 @@ export const projects: Project[] = [
       results: [
         {
           value: "8M+",
-          label: "monthly readers reached",
+          label: "monthly readers of the publisher",
           context: "deployed across the publisher's flagship product",
           headline: true,
         },
         {
-          value: "<3s",
-          label: "end-to-end response time",
-          context: "including retrieval, generation, streaming",
+          value: "streamed",
+          label: "answers shown as they are written",
+          context: "tokens sent over SSE from the first one",
           headline: true,
         },
         {
-          value: "99.9%",
-          label: "uptime SLA maintained",
-          context: "no rollback events since go-live",
+          value: "serverless",
+          label: "no servers to manage",
+          context: "Cloud Run + Firestore",
         },
         {
           value: "live corpus",

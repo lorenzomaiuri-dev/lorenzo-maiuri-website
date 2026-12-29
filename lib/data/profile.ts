@@ -26,7 +26,7 @@ export const profile: ProfileData = {
       role: "AI & Software Engineering Consultant",
       org: "Self-employed · Italy / EU remote",
       description:
-        "Long-term consulting for B2B clients in pharma, SaaS, and digital automation. Enterprise platforms serving 8M+ users, agentic workflows, NLP classifiers, LLM orchestrators, and cloud-native architectures with measurable outcomes.",
+        "Long-term consulting for B2B clients in pharma, SaaS, and digital automation. Work for publishers with 8M+ monthly readers, agentic workflows, NLP classifiers, LLM orchestrators, and cloud-native architectures with measurable outcomes.",
       badge: { kind: "current" },
     },
     {

@@ -1,7 +1,7 @@
 const STATS = [
-  { n: "8M", sup: "+", label: "end users\nserved", teal: false },
+  { n: "8M", sup: "+", label: "monthly readers\nof client publishers", teal: false },
   { n: "2M", sup: "+", label: "MAU on\nflagship system", teal: false },
-  { n: "99.9%", sup: null, label: "uptime\nacross live systems", teal: true },
+  { n: "~5", sup: "yrs", label: "engineering\nexperience", teal: true },
   { n: "4", sup: "+", label: "systems live\nin production", teal: false },
 ];
 

@@ -1,7 +1,7 @@
 /* ─── Shared primitives ──────────────────────────────────────────────── */
 
 export type Metric = {
-  value: string; // "2M+", "<180ms", "99.9%", "live"
+  value: string; // "2M+", "85%", "live"
   label: string; // "monthly active users"
 };
 

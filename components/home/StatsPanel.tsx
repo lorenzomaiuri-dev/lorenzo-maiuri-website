@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
 const STATS_DESKTOP = [
-  { value: "8M", sup: "+", green: false, label: "users on platforms\nI've architected" },
+  { value: "8M", sup: "+", green: false, label: "monthly readers\nof client publishers" },
   { value: "90%", sup: "", green: true, label: "reduction in manual\nprocessing time" },
   { value: "~5", sup: "yrs", green: false, label: "engineering\nexperience" },
   { value: "4", sup: "+", green: false, label: "AI systems live\nin production" },
 ];
 
 const STATS_MOBILE = [
-  { value: "8M", sup: "+", green: false, label: "users on platforms\nI've architected" },
+  { value: "8M", sup: "+", green: false, label: "monthly readers\nof client publishers" },
   { value: "4", sup: "+", green: true, label: "AI systems live\nin production" },
 ];
 

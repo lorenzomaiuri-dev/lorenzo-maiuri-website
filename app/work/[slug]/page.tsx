@@ -108,7 +108,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <DecisionsList decisions={cs.decisions} />
       <CaseStackSection stack={cs.stack} />
 
-      <SectionLabel num="04" title="Results" sub="measured in production" />
+      <SectionLabel num="04" title="Results" sub="what runs in production" />
       <ResultsGrid results={cs.results} />
 
       <SectionLabel num="05" title="What I'd do differently" sub="honest retrospective" />
