@@ -14,6 +14,8 @@ export const projects: Project[] = [
     duration: "ongoing",
     description:
       "Readers browse the newspaper page by page, on the web or in the app, and tap an article to open it. I built the shared infrastructure, the backend that turns newspaper pages into tappable articles, and the first version of the web app. Each publisher runs it in their own cloud account.",
+    summary:
+      "Readers browse the newspaper as printed and tap an article to open it. I built the shared infrastructure, the processing backend and the first version of the web app.",
     result: "One codebase, installed in each customer's AWS or GCP account",
     stack: [
       "Python",

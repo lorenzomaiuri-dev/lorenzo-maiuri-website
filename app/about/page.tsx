@@ -1,6 +1,7 @@
 import Image from "next/image";
 import PageHeader from "@/components/layout/PageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
+import Principles from "@/components/work/Principles";
 import { profile } from "@/lib/data/profile";
 import { DESCRIPTION, pageMetadata, ROLE, SITE_URL } from "@/lib/site";
 import type { TimelineItem } from "@/lib/types";
@@ -40,7 +41,9 @@ function History({ title, items }: { title: string; items: TimelineItem[] }) {
             <div>
               <h3 className="text-[1.15rem] font-bold leading-snug">{item.role}</h3>
               <p className="text-muted">{item.org}</p>
-              {item.description && <p className="mt-2 max-w-[60ch]">{item.description}</p>}
+              {item.description && (
+                <p className="mt-2 max-w-[60ch] text-muted">{item.description}</p>
+              )}
             </div>
           </li>
         ))}
@@ -59,7 +62,9 @@ export default function AboutPage() {
         <section
           className={profile.meta.photo ? "grid gap-12 md:grid-cols-[1fr_20rem] items-start" : ""}
         >
-          <div className="max-w-[60ch] space-y-5 text-[1.15rem]">
+          <div
+            className={`max-w-[62ch] space-y-5 text-[1.15rem] ${profile.meta.photo ? "" : "mx-auto"}`}
+          >
             <p>
               I started writing code at 15. After school I spent three years at Pharmaidea, working
               on data, web platforms and machine learning, then went independent in 2025.
@@ -91,19 +96,13 @@ export default function AboutPage() {
             />
           )}
         </section>
+      </div>
 
-        <section className="grid gap-x-12 gap-y-7 md:grid-cols-[13rem_1fr]">
-          <h2 className="heading">How I work</h2>
-          <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-3">
-            {profile.principles.map((p) => (
-              <div key={p.title}>
-                <dt className="text-[1.15rem] font-bold">{p.title}</dt>
-                <dd className="mt-1.5">{p.description}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <div className="mt-16 sm:mt-20">
+        <Principles />
+      </div>
 
+      <div className="wrap mt-16 sm:mt-20 space-y-20">
         <History title="Experience" items={profile.timeline} />
         <History title="Education" items={profile.education} />
 

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-x-12 gap-y-5 md:grid-cols-[13rem_1fr]">
-      <h2 className="text-[1.3rem] font-medium tracking-[-0.015em] leading-tight">{title}</h2>
+      <h2 className="text-[1.3rem] font-extrabold leading-tight">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
@@ -93,7 +93,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <Section title="The problem">
           <Prose text={cs.challenge} />
           {cs.pullQuote && (
-            <p className="mt-8 max-w-[34ch] text-[1.4rem] font-medium leading-snug tracking-[-0.02em]">
+            <p className="mt-8 max-w-[34ch] text-[1.4rem] font-extrabold leading-snug tracking-[-0.02em]">
               {cs.pullQuote}
             </p>
           )}

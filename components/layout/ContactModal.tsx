@@ -47,7 +47,7 @@ export default function ContactModal() {
       role="presentation"
     >
       <div
-        className="relative w-full sm:max-w-lg bg-canvas text-foreground p-7 sm:p-9"
+        className="relative w-full sm:max-w-lg bg-canvas text-foreground rounded-t-3xl sm:rounded-3xl p-7 sm:p-9"
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-title"

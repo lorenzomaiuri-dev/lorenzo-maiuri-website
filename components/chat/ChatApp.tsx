@@ -128,7 +128,7 @@ export default function ChatApp() {
   const started = messages.some((m) => m.role === "user");
 
   return (
-    <div className="border border-line rounded-[6px] overflow-hidden">
+    <div className="border border-line rounded-2xl overflow-hidden">
       <div
         ref={scrollRef}
         className="min-h-60 max-h-[min(62vh,38rem)] overflow-y-auto px-5 py-6 sm:px-7 flex flex-col gap-6"
@@ -154,11 +154,7 @@ export default function ChatApp() {
               ) : (
                 <div
                   className={
-                    isUser
-                      ? "bg-surface rounded-[4px] px-4 py-2.5"
-                      : msg.isError
-                        ? "text-muted"
-                        : ""
+                    isUser ? "bg-surface rounded-2xl px-4 py-2.5" : msg.isError ? "text-muted" : ""
                   }
                 >
                   <MsgContent text={msg.content} />

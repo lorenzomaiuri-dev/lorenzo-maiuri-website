@@ -2,7 +2,7 @@ import type { ArchDiagram as ArchDiagramData } from "@/lib/types";
 
 export default function ArchDiagram({ data }: { data: ArchDiagramData }) {
   return (
-    <figure className="my-10 border border-line rounded-[6px] overflow-hidden">
+    <figure className="my-10 border border-line rounded-2xl overflow-hidden">
       <figcaption className="border-b border-line px-4 py-2.5 font-semibold">
         {data.title}
       </figcaption>

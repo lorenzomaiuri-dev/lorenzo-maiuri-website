@@ -27,7 +27,7 @@ function ProjectEntry({ project: p }: { project: Project }) {
   return (
     <article
       id={p.slug}
-      className="scroll-mt-8 border-t border-line pt-6 first:border-0 first:pt-0"
+      className="scroll-mt-24 border-t border-foreground/15 pt-6 first:border-0 first:pt-0"
     >
       <h3 className="text-[1.45rem] font-bold tracking-[-0.02em] leading-tight">{p.title}</h3>
       <p className="mt-1 text-[0.95rem] text-muted">
@@ -58,21 +58,23 @@ export default function WorkPage() {
         Most of these were built for clients, so names and some details are left out.
       </PageHeader>
 
-      <div className="wrap mt-16 sm:mt-20 space-y-20">
+      <div className="mt-16 sm:mt-20">
         {GROUPS.map((group) => (
-          <section key={group.category} className="grid gap-x-12 gap-y-7 md:grid-cols-[13rem_1fr]">
-            <h2 className="heading">{group.title}</h2>
-            <div className="min-w-0 space-y-8">
-              {projects
-                .filter((p) => p.categories.includes(group.category))
-                .map((p) => (
-                  <ProjectEntry key={p.slug} project={p} />
-                ))}
+          <section key={group.category} className="odd:bg-surface">
+            <div className="wrap grid gap-x-12 gap-y-7 py-16 sm:py-20 md:grid-cols-[13rem_1fr]">
+              <h2 className="heading">{group.title}</h2>
+              <div className="min-w-0 space-y-8">
+                {projects
+                  .filter((p) => p.categories.includes(group.category))
+                  .map((p) => (
+                    <ProjectEntry key={p.slug} project={p} />
+                  ))}
+              </div>
             </div>
           </section>
         ))}
 
-        <section className="grid gap-x-12 gap-y-7 md:grid-cols-[13rem_1fr]">
+        <section className="wrap grid gap-x-12 gap-y-7 pt-16 sm:pt-20 md:grid-cols-[13rem_1fr]">
           <h2 className="heading">Open models</h2>
           <ul className="grid gap-x-12 gap-y-7 sm:grid-cols-2">
             {huggingFaceModels.map((m) => (

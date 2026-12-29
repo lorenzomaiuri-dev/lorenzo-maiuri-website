@@ -5,15 +5,11 @@ type Props = {
 
 export default function PageHeader({ title, children }: Props) {
   return (
-    <header>
-      <div className="wrap pt-14 sm:pt-20">
-        <h1 className="display max-w-[20ch]">{title}</h1>
-        {children && (
-          <div className="mt-5 text-[1.15rem] leading-normal max-w-[58ch] text-muted">
-            {children}
-          </div>
-        )}
-      </div>
+    <header className="wrap pt-16 sm:pt-24 text-center">
+      <h1 className="display mx-auto max-w-[20ch]">{title}</h1>
+      {children && (
+        <div className="mx-auto mt-6 max-w-[58ch] text-[1.1rem] text-muted">{children}</div>
+      )}
     </header>
   );
 }

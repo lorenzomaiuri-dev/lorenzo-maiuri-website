@@ -16,15 +16,12 @@ export default function Nav() {
   const { openModal } = useContactModal();
 
   return (
-    <div>
-      <nav
-        aria-label="Main"
-        className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5"
-      >
-        <Link href="/" className="font-bold text-[1.1rem] tracking-tight">
+    <div className="sticky top-0 z-40 border-b border-line bg-canvas/95">
+      <nav aria-label="Main" className="wrap flex flex-wrap items-center gap-x-7 gap-y-2 py-3.5">
+        <Link href="/" className="order-1 mr-auto font-extrabold text-[1.1rem]">
           Lorenzo Maiuri
         </Link>
-        <div className="flex items-center gap-5 sm:gap-7 text-[0.95rem]">
+        <div className="order-3 sm:order-2 flex w-full sm:w-auto items-center justify-between gap-3 sm:gap-7 text-[0.95rem] font-semibold">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -41,10 +38,12 @@ export default function Nav() {
           <button
             type="button"
             onClick={openModal}
-            className="underline-offset-[0.35em] decoration-1 hover:underline cursor-pointer"
+            className="rounded-full bg-accent text-on-accent px-4 py-1.5 cursor-pointer hover:opacity-90"
           >
             Contact
           </button>
+        </div>
+        <div className="order-2 sm:order-3 flex">
           <ThemeToggle />
         </div>
       </nav>

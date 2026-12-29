@@ -3,51 +3,53 @@ import { profile } from "@/lib/data/profile";
 
 export default function Footer() {
   return (
-    <footer className="mt-28 border-t border-line">
-      <div className="wrap py-14 sm:py-16">
-        <p className="heading max-w-[20ch]">Have a system to build, or one to fix?</p>
-        <p className="mt-5 text-[1.15rem]">
-          <a href={`mailto:${profile.contact.email}`} className="link">
-            {profile.contact.email}
-          </a>
-          <span className="text-muted"> or </span>
-          <a
-            href={profile.contact.calUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link"
-          >
-            book a 30-minute call
-          </a>
-        </p>
-
-        <div className="mt-16 flex flex-wrap justify-between gap-x-10 gap-y-4 text-[0.95rem] text-muted">
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {profile.meta.social.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground hover:underline underline-offset-4"
-              >
-                {link.label}
-              </a>
-            ))}
+    <footer className="mt-24">
+      <div className="bg-deep text-white">
+        <div className="wrap py-16 sm:py-20 text-center">
+          <p className="heading">Have a system to build, or one to fix?</p>
+          <p className="mx-auto mt-4 max-w-[48ch] text-white/90">
+            Write me a few lines, or book half an hour to talk it through.
+          </p>
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 font-bold">
             <a
-              href="/cv/cv.pdf"
-              className="hover:text-foreground hover:underline underline-offset-4"
+              href={`mailto:${profile.contact.email}`}
+              className="rounded-full bg-white text-[#21302b] px-6 py-3 hover:opacity-90"
             >
-              CV (PDF)
+              Send an email
             </a>
-            <Link
-              href="/terminal"
-              className="hover:text-foreground hover:underline underline-offset-4"
+            <a
+              href={profile.contact.calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline underline-offset-4"
             >
-              Terminal version
-            </Link>
-          </div>
-          <span>{profile.meta.location}</span>
+              Book a call
+            </a>
+          </p>
+        </div>
+      </div>
+      <div className="wrap py-8 flex flex-wrap justify-between gap-x-10 gap-y-3 text-[0.92rem] text-muted">
+        <span>
+          {profile.meta.name}, {profile.meta.location}
+        </span>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {profile.meta.social.map((link) => (
+            <a
+              key={link.label}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a href="/cv/cv.pdf" className="hover:text-accent">
+            CV (PDF)
+          </a>
+          <Link href="/terminal" className="hover:text-accent">
+            Terminal version
+          </Link>
         </div>
       </div>
     </footer>

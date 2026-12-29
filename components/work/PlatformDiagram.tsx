@@ -9,7 +9,7 @@ const STEPS = [
 export default function PlatformDiagram() {
   return (
     <figure>
-      <div className="border border-line rounded-[6px] overflow-hidden">
+      <div className="border border-line rounded-2xl overflow-hidden">
         <p className="border-b border-line px-4 py-2.5 font-semibold">
           The customer&apos;s own cloud account, on AWS or GCP
         </p>
@@ -32,7 +32,7 @@ export default function PlatformDiagram() {
         </p>
       </div>
       <figcaption className="mt-3 text-[0.9rem] text-muted">
-        Simplified. The blue part is the same for every customer.
+        Simplified. The green part is the same for every customer.
       </figcaption>
     </figure>
   );
