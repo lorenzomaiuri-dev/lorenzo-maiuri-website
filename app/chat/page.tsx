@@ -22,7 +22,8 @@ export default function ChatPage() {
         <ChatApp />
         <p className="mt-4 max-w-[70ch] text-[0.95rem] text-muted">
           Conversations are saved so the bot can remember the thread, and answers are generated with{" "}
-          {chatbotMeta.model}. Please don&apos;t share personal or confidential information.
+          {chatbotMeta.model} or a lighter Gemini model. Google may use them to improve its
+          products, so please don&apos;t share personal or confidential information.
         </p>
       </div>
     </>

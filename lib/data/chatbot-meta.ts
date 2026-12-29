@@ -1,7 +1,7 @@
 import type { ChatbotMeta } from "@/lib/types";
 
 export const chatbotMeta: ChatbotMeta = {
-  model: "Gemini 3.5 Flash",
+  model: "Gemini 3.8 Flash",
   agentType: "multi-agent",
   memory: "session",
   suggestedPrompts: [
