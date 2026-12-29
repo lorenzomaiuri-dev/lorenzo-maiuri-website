@@ -23,8 +23,8 @@ export function GET(req: NextRequest) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "60px 70px",
-        background: "#ffcf24",
-        color: "#16171b",
+        background: "#1f45e0",
+        color: "#ffffff",
         fontFamily: "sans-serif",
       }}
     >

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PlatformDiagram from "@/components/work/PlatformDiagram";
+import PageMapDrawing from "@/components/work/PageMapDrawing";
 import { getProjectBySlug, homeProjectSlugs } from "@/lib/data/projects";
 import type { Project } from "@/lib/types";
 
@@ -16,8 +16,11 @@ export default function SelectedWork() {
       {platform && (
         <article className="mt-10">
           <h3 className="text-[1.5rem] font-bold tracking-[-0.02em]">{platform.title}</h3>
-          <p className="mt-2 mb-7 max-w-[64ch]">{platform.description}</p>
-          <PlatformDiagram />
+          <p className="mt-2 max-w-[64ch]">{platform.description}</p>
+          <Link href="/work/newspaper-platform" className="link mt-3 mb-8 inline-block">
+            Read the case study
+          </Link>
+          <PageMapDrawing />
         </article>
       )}
 
@@ -27,7 +30,7 @@ export default function SelectedWork() {
             <h3 className="text-[1.2rem] font-bold tracking-[-0.015em] leading-snug">{p.title}</h3>
             <p className="mt-2 text-muted">{p.summary ?? p.description}</p>
             {p.hasCaseStudy && (
-              <Link href={`/work/${p.slug}`} className="link mt-3 inline-block font-semibold">
+              <Link href={`/work/${p.slug}`} className="link mt-3 inline-block">
                 Read the case study
               </Link>
             )}
@@ -35,7 +38,7 @@ export default function SelectedWork() {
         ))}
       </div>
 
-      <Link href="/work" className="link mt-12 inline-block font-semibold text-[1.1rem]">
+      <Link href="/work" className="link mt-12 inline-block text-[1.1rem]">
         All projects
       </Link>
     </section>

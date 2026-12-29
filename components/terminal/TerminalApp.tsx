@@ -166,7 +166,10 @@ export default function TerminalApp() {
   }
 
   return (
-    <div className="bg-ink mb-12">
+    <div
+      data-theme="dark"
+      className="bg-canvas border border-line rounded-[6px] overflow-hidden mb-12"
+    >
       {/* biome-ignore lint/a11y/noStaticElementInteractions: intentional — click redirects focus to hidden terminal input */}
       <div
         ref={bodyRef}

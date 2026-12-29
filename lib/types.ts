@@ -13,7 +13,7 @@ export type Decision = {
 export type ResultCard = {
   value: string; // "Streamed"
   label: string;
-  context: string;
+  context?: string;
 };
 
 export type ArchDiagram = {
@@ -29,7 +29,7 @@ export type CaseStudy = {
   architecture?: ArchDiagram;
   decisions: Decision[];
   results: ResultCard[];
-  retrospective: string;
+  retrospective?: string;
   stack: {
     label: string;
     items: string[];

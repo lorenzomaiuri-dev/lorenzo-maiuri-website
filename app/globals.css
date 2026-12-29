@@ -3,27 +3,31 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-host), system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Same in both themes */
-  --color-accent: #ffcf24;
-  --color-ink: #16171b;
+  --font-weight-bold: 600;
+
+  /* One accent: links, and the part of a drawing that matters */
+  --color-accent: #1f45e0;
+  --color-on-accent: #ffffff;
 
   --color-canvas: #ffffff;
-  --color-surface: #f3f3f1;
-  --color-foreground: #16171b;
-  --color-muted: #595c64;
-  --color-line: #d4d4d0;
+  --color-surface: #f4f4f5;
+  --color-foreground: #17181c;
+  --color-muted: #5b5e67;
+  --color-line: #d9dade;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-canvas: #16171b;
-  --color-surface: #212329;
+  --color-accent: #93a8ff;
+  --color-on-accent: #131418;
+  --color-canvas: #131418;
+  --color-surface: #1d1f25;
   --color-foreground: #f1f1ee;
   --color-muted: #a9acb4;
-  --color-line: #3a3d45;
+  --color-line: #353841;
 }
 
 html {
@@ -45,13 +49,13 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-ink);
+  color: var(--color-on-accent);
 }
 
 @keyframes blink {
@@ -69,42 +73,41 @@ p {
   }
 
   .display {
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
+    font-size: clamp(2.3rem, 5vw, 3.75rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
   }
 
   .heading {
-    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
-    font-weight: 750;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
   }
 
   .link {
+    color: var(--color-accent);
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
   .link:hover {
-    background: var(--color-accent);
-    color: var(--color-ink);
+    text-decoration-thickness: 2px;
   }
 
   .button {
     display: inline-block;
     padding: 0.7rem 1.25rem;
-    background: var(--color-ink);
-    color: #ffffff;
-    font-weight: 600;
+    border-radius: 4px;
+    background: var(--color-foreground);
+    color: var(--color-canvas);
+    font-weight: 500;
     cursor: pointer;
   }
   .button:hover {
-    background: #3a3c44;
-  }
-  [data-theme="dark"] .button-page {
     background: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-on-accent);
   }
 }
 

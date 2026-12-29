@@ -128,7 +128,7 @@ export default function ChatApp() {
   const started = messages.some((m) => m.role === "user");
 
   return (
-    <div className="border-2 border-foreground">
+    <div className="border border-line rounded-[6px] overflow-hidden">
       <div
         ref={scrollRef}
         className="min-h-60 max-h-[min(62vh,38rem)] overflow-y-auto px-5 py-6 sm:px-7 flex flex-col gap-6"
@@ -154,7 +154,11 @@ export default function ChatApp() {
               ) : (
                 <div
                   className={
-                    isUser ? "bg-accent text-ink px-4 py-2.5" : msg.isError ? "text-muted" : ""
+                    isUser
+                      ? "bg-surface rounded-[4px] px-4 py-2.5"
+                      : msg.isError
+                        ? "text-muted"
+                        : ""
                   }
                 >
                   <MsgContent text={msg.content} />
@@ -165,7 +169,7 @@ export default function ChatApp() {
                 <button
                   type="button"
                   onClick={retry}
-                  className="link self-start font-semibold cursor-pointer"
+                  className="link self-start cursor-pointer"
                 >
                   Try again
                 </button>
@@ -205,7 +209,7 @@ export default function ChatApp() {
                   type="button"
                   onClick={() => handleSend(p)}
                   disabled={isStreaming}
-                  className="link text-left font-semibold cursor-pointer"
+                  className="link text-left cursor-pointer"
                 >
                   {p}
                 </button>
@@ -215,7 +219,7 @@ export default function ChatApp() {
         )}
       </div>
 
-      <div className="flex items-end border-t-2 border-foreground focus-within:bg-surface">
+      <div className="flex items-end border-t border-line focus-within:bg-surface">
         <textarea
           ref={inputRef}
           value={input}

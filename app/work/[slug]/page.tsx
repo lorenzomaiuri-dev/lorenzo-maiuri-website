@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import ArchDiagram from "@/components/case-study/ArchDiagram";
 import PageHeader from "@/components/layout/PageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
+import PageMapDrawing from "@/components/work/PageMapDrawing";
+import PlatformDiagram from "@/components/work/PlatformDiagram";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-x-12 gap-y-5 md:grid-cols-[13rem_1fr]">
-      <h2 className="text-[1.5rem] font-bold tracking-[-0.02em] leading-tight">{title}</h2>
+      <h2 className="text-[1.3rem] font-medium tracking-[-0.015em] leading-tight">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
@@ -88,11 +90,17 @@ export default async function CaseStudyPage({ params }: Props) {
         </p>
       </PageHeader>
 
+      {slug === "newspaper-platform" && (
+        <div className="wrap mt-12">
+          <PageMapDrawing />
+        </div>
+      )}
+
       <div className="wrap mt-16 sm:mt-20 space-y-16">
         <Section title="The problem">
           <Prose text={cs.challenge} />
           {cs.pullQuote && (
-            <p className="mt-8 max-w-[34ch] text-[1.6rem] font-bold leading-snug tracking-[-0.02em]">
+            <p className="mt-8 max-w-[34ch] text-[1.4rem] font-medium leading-snug tracking-[-0.02em]">
               {cs.pullQuote}
             </p>
           )}
@@ -101,6 +109,11 @@ export default async function CaseStudyPage({ params }: Props) {
         <Section title="How it works">
           <Prose text={cs.approach} />
           {cs.architecture && <ArchDiagram data={cs.architecture} />}
+          {slug === "newspaper-platform" && (
+            <div className="mt-10">
+              <PlatformDiagram />
+            </div>
+          )}
         </Section>
 
         <Section title="Decisions">
@@ -114,19 +127,22 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </Section>
 
-        <Section title="In production">
+        <Section title={p.status === "in-progress" ? "Where it stands" : "In production"}>
           <ul className="space-y-3 text-[1.08rem]">
             {cs.results.map((r) => (
               <li key={r.value} className="max-w-[64ch]">
-                <strong className="font-bold">{r.value}:</strong> {r.label}. {r.context}.
+                <strong className="font-bold">{r.value}:</strong> {r.label}.
+                {r.context && ` ${r.context}.`}
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title="What I'd do differently">
-          <Prose text={cs.retrospective} />
-        </Section>
+        {cs.retrospective && (
+          <Section title="What I'd do differently">
+            <Prose text={cs.retrospective} />
+          </Section>
+        )}
 
         <Section title="Built with">
           <dl className="space-y-1.5">
@@ -139,7 +155,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </Section>
 
-        <Link href="/work" className="link inline-block font-semibold text-[1.1rem]">
+        <Link href="/work" className="link inline-block text-[1.1rem]">
           All projects
         </Link>
       </div>

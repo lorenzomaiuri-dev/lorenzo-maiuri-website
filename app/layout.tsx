@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import ContactModal from "@/components/layout/ContactModal";
 import Footer from "@/components/layout/Footer";
@@ -8,10 +8,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactModalProvider } from "@/lib/context/contact-modal-context";
 import { DESCRIPTION, pageMetadata, ROLE, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const schibsted = Schibsted_Grotesk({
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-schibsted",
+  variable: "--font-host",
 });
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ const websiteSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={schibsted.variable} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={hostGrotesk.variable} suppressHydrationWarning>
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: intentional — sets the theme before paint

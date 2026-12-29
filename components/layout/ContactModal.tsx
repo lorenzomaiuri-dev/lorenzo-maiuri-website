@@ -72,14 +72,14 @@ export default function ContactModal() {
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
-          <a href={`mailto:${profile.contact.email}`} className="button button-page">
+          <a href={`mailto:${profile.contact.email}`} className="button">
             Send an email
           </a>
           <a
             href={profile.contact.calUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link font-semibold"
+            className="link"
           >
             Book a call
           </a>

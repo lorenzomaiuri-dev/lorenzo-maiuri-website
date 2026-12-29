@@ -9,11 +9,11 @@ export default function NotFound() {
     <PageHeader title="This page doesn't exist.">
       <p>
         It may have moved when I rebuilt the site.{" "}
-        <Link href="/work" className="font-semibold underline underline-offset-4">
+        <Link href="/work" className="link">
           See all projects
         </Link>{" "}
         or{" "}
-        <Link href="/" className="font-semibold underline underline-offset-4">
+        <Link href="/" className="link">
           go to the home page
         </Link>
         .

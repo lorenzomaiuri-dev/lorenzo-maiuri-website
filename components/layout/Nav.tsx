@@ -16,7 +16,7 @@ export default function Nav() {
   const { openModal } = useContactModal();
 
   return (
-    <div className="bg-accent text-ink">
+    <div>
       <nav
         aria-label="Main"
         className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5"
@@ -32,7 +32,7 @@ export default function Nav() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`underline-offset-[0.35em] decoration-2 hover:underline ${active ? "underline" : ""}`}
+                className={`underline-offset-[0.35em] decoration-1 hover:underline ${active ? "underline" : ""}`}
               >
                 {link.label}
               </Link>
@@ -41,7 +41,7 @@ export default function Nav() {
           <button
             type="button"
             onClick={openModal}
-            className="underline-offset-[0.35em] decoration-2 hover:underline cursor-pointer"
+            className="underline-offset-[0.35em] decoration-1 hover:underline cursor-pointer"
           >
             Contact
           </button>

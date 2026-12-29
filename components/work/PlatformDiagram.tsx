@@ -9,8 +9,8 @@ const STEPS = [
 export default function PlatformDiagram() {
   return (
     <figure>
-      <div className="border-2 border-foreground">
-        <p className="border-b-2 border-foreground px-4 py-2.5 font-semibold">
+      <div className="border border-line rounded-[6px] overflow-hidden">
+        <p className="border-b border-line px-4 py-2.5 font-semibold">
           The customer&apos;s own cloud account, on AWS or GCP
         </p>
         <ol className="grid md:grid-cols-5">
@@ -26,13 +26,13 @@ export default function PlatformDiagram() {
             </li>
           ))}
         </ol>
-        <p className="bg-accent text-ink px-4 py-3">
+        <p className="bg-accent text-on-accent px-4 py-3">
           <span className="font-semibold">Shared platform:</span> Kubernetes, Argo CD, Workflows and
           Events, Terraform, Helm, OpenTelemetry
         </p>
       </div>
       <figcaption className="mt-3 text-[0.9rem] text-muted">
-        Simplified. The yellow part is the same for every customer.
+        Simplified. The blue part is the same for every customer.
       </figcaption>
     </figure>
   );

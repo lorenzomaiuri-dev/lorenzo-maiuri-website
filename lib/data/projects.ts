@@ -29,6 +29,58 @@ export const projects: Project[] = [
       "OpenTelemetry",
       "Mimir",
     ],
+    hasCaseStudy: true,
+    caseStudy: {
+      challenge:
+        "Newspapers still design every edition as a set of printed pages, and many readers want to browse it that way. On a screen a page is just a picture, though: the text is small, and nothing tells the software where one article ends and the next begins.\n\nThe platform also had to be a product, not a single project. It started with one publisher, but it was meant to be sold to others, each with its own cloud account, on AWS or GCP. Some of them reach more than 8 million readers a month.",
+      approach:
+        "When a publisher delivers an edition, the Python backend processes the pages and works out the area of each article. The web and mobile apps use those areas to make the page interactive: readers browse it as printed, tap an article and read it on its own.\n\nAll of it runs on Kubernetes, inside the publisher's own cloud account. PostgreSQL holds the data, Elasticsearch handles search, Ory Hydra takes care of login and Traefik routes the traffic.\n\nI built the shared infrastructure, the processing backend and the first version of the web app. A dedicated web developer then took over the interface.",
+      decisions: [
+        {
+          title: "Kubernetes instead of each cloud's own services",
+          description:
+            "Customers choose between AWS and GCP. Building on Kubernetes keeps the application the same on both, and leaves only the layer underneath to differ.",
+        },
+        {
+          title: "One generic product, no copies per customer",
+          description:
+            "Terraform and Helm describe the infrastructure and the application once. A new customer is a new installation, not a new codebase.",
+        },
+        {
+          title: "Releases and jobs through Argo",
+          description:
+            "Argo CD keeps each installation aligned with what is in Git. Argo Workflows and Events run the jobs and start them when something happens.",
+        },
+        {
+          title: "Monitoring in every installation",
+          description:
+            "Each one comes with OpenTelemetry, and with Mimir in place of Prometheus for metrics.",
+        },
+      ],
+      results: [
+        {
+          value: "More than one publisher",
+          label: "the product built for the first is already being sold to others",
+        },
+        {
+          value: "Two clouds",
+          label: "it runs in customers' AWS and GCP accounts",
+        },
+        {
+          value: "Still growing",
+          label: "development continues, and I still work on it",
+        },
+      ],
+      stack: [
+        { label: "Backend", items: ["Python", "PostgreSQL", "Elasticsearch", "Ory Hydra"] },
+        { label: "Frontend", items: ["React"] },
+        {
+          label: "Platform",
+          items: ["Kubernetes", "Argo CD, Workflows and Events", "Terraform", "Helm", "Traefik"],
+        },
+        { label: "Monitoring", items: ["OpenTelemetry", "Mimir"] },
+      ],
+    },
   },
 
   {

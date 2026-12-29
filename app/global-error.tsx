@@ -18,8 +18,8 @@ export default function GlobalError({ error, reset }: Props) {
           minHeight: "100vh",
           padding: "3rem 1.5rem",
           boxSizing: "border-box",
-          background: "#ffcf24",
-          color: "#16171b",
+          background: "#ffffff",
+          color: "#17181c",
           fontFamily: "system-ui, sans-serif",
         }}
       >

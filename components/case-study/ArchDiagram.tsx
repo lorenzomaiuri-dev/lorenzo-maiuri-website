@@ -2,8 +2,8 @@ import type { ArchDiagram as ArchDiagramData } from "@/lib/types";
 
 export default function ArchDiagram({ data }: { data: ArchDiagramData }) {
   return (
-    <figure className="my-10 border-2 border-foreground">
-      <figcaption className="border-b-2 border-foreground px-4 py-2.5 font-semibold">
+    <figure className="my-10 border border-line rounded-[6px] overflow-hidden">
+      <figcaption className="border-b border-line px-4 py-2.5 font-semibold">
         {data.title}
       </figcaption>
       <ol className="grid sm:grid-cols-3">
@@ -18,7 +18,7 @@ export default function ArchDiagram({ data }: { data: ArchDiagramData }) {
         ))}
       </ol>
       {data.subNodes && (
-        <div className="bg-accent text-ink px-4 py-4">
+        <div className="bg-surface border-t border-line px-4 py-4">
           <p className="font-semibold">The coordinator&apos;s agents</p>
           <ul className="mt-2 grid gap-x-8 gap-y-3 sm:grid-cols-3">
             {data.subNodes.map((sub) => (

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
-import PlatformDiagram from "@/components/work/PlatformDiagram";
 import { huggingFaceModels, projects } from "@/lib/data/projects";
 import { pageMetadata } from "@/lib/site";
 import type { Project, ProjectCategory } from "@/lib/types";
@@ -39,19 +38,14 @@ function ProjectEntry({ project: p }: { project: Project }) {
       {p.result && <p className="mt-2 max-w-[62ch] font-semibold">{p.result}.</p>}
       <p className="mt-3 max-w-[70ch] text-[0.95rem] text-muted">{p.stack.join(", ")}</p>
       {p.hasCaseStudy && (
-        <Link href={`/work/${p.slug}`} className="link mt-3 inline-block font-semibold">
+        <Link href={`/work/${p.slug}`} className="link mt-3 inline-block">
           Read the case study
         </Link>
       )}
       {p.slug === "lorenzobot" && (
-        <Link href="/chat" className="link mt-3 inline-block font-semibold">
+        <Link href="/chat" className="link mt-3 inline-block">
           Try it
         </Link>
-      )}
-      {p.slug === "newspaper-platform" && (
-        <div className="mt-7">
-          <PlatformDiagram />
-        </div>
       )}
     </article>
   );
@@ -87,7 +81,7 @@ export default function WorkPage() {
                   href={m.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link font-bold text-[1.1rem]"
+                  className="link text-[1.1rem]"
                 >
                   {m.name}
                 </a>
